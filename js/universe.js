@@ -633,7 +633,11 @@ function updateTransition(delta) {
 
   transitionTime += delta;
 
+  const hyperspace = document.getElementById("hyperspace-stars");
+
   if (transitionState === "approach") {
+    hyperspace.style.setProperty("--travel-speed", "1");
+
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
@@ -658,6 +662,8 @@ function updateTransition(delta) {
   }
 
   else if (transitionState === "wormhole") {
+    hyperspace.style.setProperty("--travel-speed", "2.5");
+
     if (transitionTime >= 2.5) {
       wormhole.classList.remove("active");
       showChapterWorld(selectedChapter);
@@ -666,6 +672,8 @@ function updateTransition(delta) {
   }
 
   else if (transitionState === "returning") {
+    hyperspace.style.setProperty("--travel-speed", "2");
+
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
