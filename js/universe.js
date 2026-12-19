@@ -458,13 +458,23 @@ const pointer = new THREE.Vector2();
 
 let startX = 0;
 let startY = 0;
+let pointerStarted = false;
 
 renderer.domElement.addEventListener("pointerdown", event => {
   startX = event.clientX;
   startY = event.clientY;
+  pointerStarted = true;
+});
+
+renderer.domElement.addEventListener("pointercancel", () => {
+  pointerStarted = false;
 });
 
 renderer.domElement.addEventListener("pointerup", event => {
+
+  if (!pointerStarted) return;
+  pointerStarted = false;
+
   if (transitionState !== "idle") return;
 
   const moved = Math.hypot(
@@ -472,21 +482,45 @@ renderer.domElement.addEventListener("pointerup", event => {
     event.clientY - startY
   );
 
-  if (moved > 8) return;
+  if (moved > 12) return;
 
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  // Get the actual canvas position and dimensions
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  if (!rect.width || !rect.height) return;
+
+  // Calculate tap position relative to the canvas
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointer, camera);
 
+  // Check the planets and their atmosphere meshes
   const objects = planets.map(item => item.planet);
-  const intersections = raycaster.intersectObjects(objects);
+
+  const intersections = raycaster.intersectObjects(objects, true);
 
   if (intersections.length > 0) {
-    const planet = intersections[0].object;
-    beginPlanetTravel(planet.userData.chapter, planet);
+
+    let selectedObject = intersections[0].object;
+
+    // Find the actual planet if the atmosphere was touched
+    while (
+      selectedObject &&
+      !selectedObject.userData.chapter
+    ) {
+      selectedObject = selectedObject.parent;
+    }
+
+    if (selectedObject && selectedObject.userData.chapter) {
+      beginPlanetTravel(
+        selectedObject.userData.chapter,
+        selectedObject
+      );
+    }
   }
-});
+
+}, true);
 
 // =====================================
 // 10. ANIMATION
