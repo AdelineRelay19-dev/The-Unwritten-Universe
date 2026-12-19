@@ -1,6 +1,5 @@
 
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-
 import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
 
 // =====================================
@@ -40,11 +39,9 @@ const controls = new OrbitControls(camera, renderer.domElement);
 
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
-
 controls.enablePan = false;
 controls.minDistance = 8;
 controls.maxDistance = 35;
-
 controls.minPolarAngle = 0.3;
 controls.maxPolarAngle = Math.PI / 2;
 
@@ -52,36 +49,21 @@ controls.maxPolarAngle = Math.PI / 2;
 // 3. LIGHTING
 // =====================================
 
-const ambientLight = new THREE.AmbientLight(
-  0xffffff,
-  0.7
-);
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
-scene.add(ambientLight);
-
-const sunlight = new THREE.PointLight(
-  0xffc5e8,
-  180,
-  60
-);
-
+const sunlight = new THREE.PointLight(0xffc5e8, 180, 60);
 scene.add(sunlight);
 
 // =====================================
 // 4. CENTRAL STAR
 // =====================================
 
-const sunGeometry = new THREE.SphereGeometry(1.5, 48, 48);
-
-const sunMaterial = new THREE.MeshBasicMaterial({
-  color: "#ffb9e8"
-});
-
-const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+const sun = new THREE.Mesh(
+  new THREE.SphereGeometry(1.5, 48, 48),
+  new THREE.MeshBasicMaterial({ color: "#ffb9e8" })
+);
 
 scene.add(sun);
-
-// Sun glow
 
 const glowCanvas = document.createElement("canvas");
 glowCanvas.width = 128;
@@ -101,11 +83,9 @@ gradient.addColorStop(1, "rgba(150,70,255,0)");
 glowContext.fillStyle = gradient;
 glowContext.fillRect(0, 0, 128, 128);
 
-const glowTexture = new THREE.CanvasTexture(glowCanvas);
-
 const sunGlow = new THREE.Sprite(
   new THREE.SpriteMaterial({
-    map: glowTexture,
+    map: new THREE.CanvasTexture(glowCanvas),
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false
@@ -120,7 +100,6 @@ scene.add(sunGlow);
 // =====================================
 
 const starGeometry = new THREE.BufferGeometry();
-
 const starPositions = [];
 
 for (let i = 0; i < 1600; i++) {
@@ -136,16 +115,14 @@ starGeometry.setAttribute(
   new THREE.Float32BufferAttribute(starPositions, 3)
 );
 
-const starMaterial = new THREE.PointsMaterial({
-  color: "#e8d6ff",
-  size: 0.12,
-  transparent: true,
-  opacity: 0.85
-});
-
 const stars = new THREE.Points(
   starGeometry,
-  starMaterial
+  new THREE.PointsMaterial({
+    color: "#e8d6ff",
+    size: 0.12,
+    transparent: true,
+    opacity: 0.85
+  })
 );
 
 scene.add(stars);
@@ -192,57 +169,33 @@ const chapters = [
 const planets = [];
 
 function createPlanet(chapter) {
-
   const orbit = new THREE.Group();
-
   scene.add(orbit);
 
-  // Orbit path
-
-  const orbitGeometry = new THREE.TorusGeometry(
-    chapter.distance,
-    0.012,
-    8,
-    160
-  );
-
-  const orbitMaterial = new THREE.MeshBasicMaterial({
-    color: "#a58acb",
-    transparent: true,
-    opacity: 0.3
-  });
-
   const orbitPath = new THREE.Mesh(
-    orbitGeometry,
-    orbitMaterial
+    new THREE.TorusGeometry(chapter.distance, 0.012, 8, 160),
+    new THREE.MeshBasicMaterial({
+      color: "#a58acb",
+      transparent: true,
+      opacity: 0.3
+    })
   );
 
   orbitPath.rotation.x = Math.PI / 2;
   scene.add(orbitPath);
 
-  // Planet
-
-  const geometry = new THREE.SphereGeometry(
-    chapter.size,
-    32,
-    32
+  const planet = new THREE.Mesh(
+    new THREE.SphereGeometry(chapter.size, 32, 32),
+    new THREE.MeshStandardMaterial({
+      color: chapter.color,
+      roughness: 0.65,
+      metalness: 0.15
+    })
   );
 
-  const material = new THREE.MeshStandardMaterial({
-    color: chapter.color,
-    roughness: 0.65,
-    metalness: 0.15
-  });
-
-  const planet = new THREE.Mesh(geometry, material);
-
   planet.position.x = chapter.distance;
-
-  orbit.add(planet);
-
   planet.userData.chapter = chapter;
-
-  // Planet atmosphere
+  orbit.add(planet);
 
   const atmosphere = new THREE.Mesh(
     new THREE.SphereGeometry(chapter.size * 1.15, 24, 24),
@@ -255,81 +208,264 @@ function createPlanet(chapter) {
 
   planet.add(atmosphere);
 
-  planets.push({
-    orbit,
-    planet,
-    chapter
-  });
-
+  planets.push({ orbit, planet, chapter });
 }
 
 chapters.forEach(createPlanet);
 
 // =====================================
-// 7. INTERACTIVE CHAPTER PANEL
+// 7. CINEMATIC TRANSITION INTERFACE
 // =====================================
 
-const chapterInfo = document.getElementById("chapter-info");
+const cinematicStyle = document.createElement("style");
 
-const chapterTitle = document.getElementById("chapter-title");
+cinematicStyle.textContent = `
+  #wormhole-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle, transparent 0%, #160c35 35%, #05030f 100%);
+    transition: opacity 1.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-const chapterDescription = document.getElementById("chapter-description");
+  #wormhole-overlay.active {
+    opacity: 1;
+  }
 
-const chapterLabel = document.getElementById("chapter-label");
+  #wormhole-ring {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 4px solid #e7b5ff;
+    box-shadow:
+      0 0 25px #c77dff,
+      0 0 60px #a34dff,
+      inset 0 0 25px #d7a1ff;
+    transform: scale(0.1);
+    transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
+  }
 
-const closeButton = document.getElementById("close-chapter");
+  #wormhole-overlay.active #wormhole-ring {
+    transform: scale(90);
+  }
 
-const exploreButton = document.getElementById("explore-chapter");
+  #chapter-world {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px;
+    box-sizing: border-box;
+    color: white;
+    overflow-y: auto;
+    background:
+      radial-gradient(ellipse at 50% 30%, var(--chapter-color), transparent 55%),
+      linear-gradient(145deg, #090719, #17102c 60%, #05030f);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
 
+  #chapter-world.visible {
+    display: flex;
+    opacity: 1;
+  }
+
+  #chapter-world-content {
+    max-width: 520px;
+    width: 100%;
+    animation: chapterReveal 1.2s ease both;
+  }
+
+  #chapter-world .world-label {
+    color: #e7c9ff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+  }
+
+  #chapter-world h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 8vw, 58px);
+    font-weight: normal;
+    margin: 0 0 20px;
+    text-shadow: 0 0 25px rgba(255,255,255,.35);
+  }
+
+  #chapter-world p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e3d9f1;
+  }
+
+  #chapter-world button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 30px;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  #chapter-world button:active {
+    transform: scale(.96);
+  }
+
+  #return-universe {
+    position: absolute;
+    top: 25px;
+    left: 22px;
+    margin: 0 !important;
+    padding: 10px 16px !important;
+  }
+
+  @keyframes chapterReveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #wormhole-caption {
+    position: absolute;
+    color: #f1d9ff;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #d7a1ff;
+  }
+`;
+
+document.head.appendChild(cinematicStyle);
+
+const wormhole = document.createElement("div");
+wormhole.id = "wormhole-overlay";
+wormhole.innerHTML = `
+  <div id="wormhole-ring"></div>
+  <div id="wormhole-caption">TRAVELLING THROUGH TIME</div>
+`;
+
+document.body.appendChild(wormhole);
+
+const chapterWorld = document.createElement("div");
+chapterWorld.id = "chapter-world";
+
+chapterWorld.innerHTML = `
+  <button id="return-universe">← Return to Universe</button>
+  <div id="chapter-world-content">
+    <div class="world-label">A NEW WORLD AWAITS</div>
+    <h1 id="world-title"></h1>
+    <p id="world-description"></p>
+    <button id="world-explore">Explore this memory</button>
+    <p id="world-extra" style="display:none;"></p>
+  </div>
+`;
+
+document.body.appendChild(chapterWorld);
+
+// =====================================
+// 8. CHAPTER AND CAMERA TRANSITIONS
+// =====================================
+
+let transitionState = "idle";
+let transitionTime = 0;
 let selectedChapter = null;
 
-function showChapter(chapter) {
+const savedCameraPosition = new THREE.Vector3();
+const savedCameraTarget = new THREE.Vector3();
+
+const destinationPosition = new THREE.Vector3();
+const destinationTarget = new THREE.Vector3();
+
+const startCameraPosition = new THREE.Vector3();
+const startCameraTarget = new THREE.Vector3();
+
+function showChapterWorld(chapter) {
+  selectedChapter = chapter;
+
+  document.getElementById("world-title").textContent = chapter.title;
+  document.getElementById("world-description").textContent = chapter.description;
+  document.getElementById("world-extra").style.display = "none";
+
+  chapterWorld.style.setProperty("--chapter-color", chapter.color);
+  chapterWorld.classList.add("visible");
+}
+
+function beginPlanetTravel(chapter, planet) {
+  if (transitionState !== "idle") return;
 
   selectedChapter = chapter;
 
-  chapterLabel.textContent = "A MEMORY HAS BEEN FOUND";
+  savedCameraPosition.copy(camera.position);
+  savedCameraTarget.copy(controls.target);
 
-  chapterTitle.textContent = chapter.title;
+  startCameraPosition.copy(camera.position);
+  startCameraTarget.copy(controls.target);
 
-  chapterDescription.textContent = chapter.description;
+  const planetPosition = new THREE.Vector3();
+  planet.getWorldPosition(planetPosition);
 
-  chapterInfo.classList.add("active");
+  const direction = camera.position.clone().sub(planetPosition).normalize();
 
+  destinationPosition.copy(
+    planetPosition.clone().add(
+      direction.multiplyScalar(chapter.size * 2.8 + 1.5)
+    )
+  );
+
+  destinationTarget.copy(planetPosition);
+
+  controls.enabled = false;
+  transitionTime = 0;
+  transitionState = "approach";
 }
 
-closeButton.addEventListener("click", () => {
-  chapterInfo.classList.remove("active");
-  selectedChapter = null;
-});
+function returnToUniverse() {
+  if (transitionState !== "chapter") return;
 
-exploreButton.addEventListener("click", () => {
+  chapterWorld.classList.remove("visible");
+  wormhole.classList.add("active");
 
+  transitionTime = 0;
+  transitionState = "returning";
+}
+
+document.getElementById("return-universe").addEventListener("click", returnToUniverse);
+
+document.getElementById("world-explore").addEventListener("click", () => {
   if (!selectedChapter) return;
 
-  chapterDescription.textContent =
-    "This memory is waiting to be written. Its full story will be revealed in a future chapter.";
-
+  const extra = document.getElementById("world-extra");
+  extra.textContent =
+    "This memory is waiting to be written. Its full story will be revealed soon.";
+  extra.style.display = "block";
 });
 
 // =====================================
-// 8. PLANET TOUCH AND CLICK DETECTION
+// 9. PLANET TOUCH AND CLICK DETECTION
 // =====================================
 
 const raycaster = new THREE.Raycaster();
-
 const pointer = new THREE.Vector2();
 
 let startX = 0;
 let startY = 0;
 
-renderer.domElement.addEventListener("pointerdown", (event) => {
-
+renderer.domElement.addEventListener("pointerdown", event => {
   startX = event.clientX;
   startY = event.clientY;
-
 });
 
-renderer.domElement.addEventListener("pointerup", (event) => {
+renderer.domElement.addEventListener("pointerup", event => {
+  if (transitionState !== "idle") return;
 
   const moved = Math.hypot(
     event.clientX - startX,
@@ -339,36 +475,97 @@ renderer.domElement.addEventListener("pointerup", (event) => {
   if (moved > 8) return;
 
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-
   pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
   raycaster.setFromCamera(pointer, camera);
 
   const objects = planets.map(item => item.planet);
-
   const intersections = raycaster.intersectObjects(objects);
 
   if (intersections.length > 0) {
-
-    const chapter = intersections[0].object.userData.chapter;
-
-    showChapter(chapter);
-
+    const planet = intersections[0].object;
+    beginPlanetTravel(planet.userData.chapter, planet);
   }
-
 });
 
 // =====================================
-// 9. ANIMATION
+// 10. ANIMATION
 // =====================================
 
 const clock = new THREE.Clock();
 
-function animate() {
+function updateTransition(delta) {
+  if (transitionState === "idle") return;
 
+  transitionTime += delta;
+
+  if (transitionState === "approach") {
+    const duration = 1.8;
+    const progress = Math.min(transitionTime / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    camera.position.lerpVectors(
+      startCameraPosition,
+      destinationPosition,
+      eased
+    );
+
+    controls.target.lerpVectors(
+      startCameraTarget,
+      destinationTarget,
+      eased
+    );
+
+    if (progress >= 1) {
+      transitionState = "wormhole";
+      transitionTime = 0;
+      wormhole.classList.add("active");
+    }
+  }
+
+  else if (transitionState === "wormhole") {
+    if (transitionTime >= 2.5) {
+      wormhole.classList.remove("active");
+      showChapterWorld(selectedChapter);
+      transitionState = "chapter";
+    }
+  }
+
+  else if (transitionState === "returning") {
+    const duration = 1.8;
+    const progress = Math.min(transitionTime / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    camera.position.lerpVectors(
+      destinationPosition,
+      savedCameraPosition,
+      eased
+    );
+
+    controls.target.lerpVectors(
+      destinationTarget,
+      savedCameraTarget,
+      eased
+    );
+
+    if (progress >= 1) {
+      wormhole.classList.remove("active");
+      chapterWorld.classList.remove("visible");
+
+      controls.enabled = true;
+      controls.update();
+
+      transitionState = "idle";
+      transitionTime = 0;
+    }
+  }
+}
+
+function animate() {
   requestAnimationFrame(animate);
 
-  const elapsed = clock.getElapsedTime();
+  const delta = clock.getDelta();
+  const elapsed = clock.elapsedTime;
 
   sun.rotation.y += 0.002;
 
@@ -377,55 +574,47 @@ function animate() {
 
   stars.rotation.y += 0.00015;
 
-  planets.forEach(({ orbit, planet, chapter }) => {
+  if (transitionState === "idle") {
+    planets.forEach(({ orbit, planet, chapter }) => {
+      orbit.rotation.y += chapter.speed * delta * 0.1;
+      planet.rotation.y += 0.006;
+    });
 
-    orbit.rotation.y += chapter.speed * 0.001;
+    controls.update();
+  }
 
-    planet.rotation.y += 0.006;
-
-  });
-
-  controls.update();
+  updateTransition(delta);
 
   renderer.render(scene, camera);
-
 }
 
 animate();
 
 // =====================================
-// 10. MOBILE SCREEN RESIZING
+// 11. MOBILE SCREEN RESIZING
 // =====================================
 
 window.addEventListener("resize", () => {
-
   camera.aspect = window.innerWidth / window.innerHeight;
-
   camera.updateProjectionMatrix();
 
   renderer.setSize(window.innerWidth, window.innerHeight);
-
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
-
 });
 
 // =====================================
-// 11. FINISH LOADING SCREEN
+// 12. FINISH LOADING SCREEN
 // =====================================
 
 window.addEventListener("load", () => {
-
   const loadingScreen = document.getElementById("loading-screen");
 
-  setTimeout(() => {
+  if (!loadingScreen) return;
 
+  setTimeout(() => {
     loadingScreen.style.opacity = "0";
     loadingScreen.style.pointerEvents = "none";
 
-    setTimeout(() => {
-      loadingScreen.remove();
-    }, 850);
-
+    setTimeout(() => loadingScreen.remove(), 850);
   }, 700);
-
 });
