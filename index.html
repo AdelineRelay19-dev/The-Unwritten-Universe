@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Unwritten Universe</title>
+
+  <meta name="theme-color" content="#080716">
+  <meta name="description" content="An interactive universe filled with stories, memories, and little surprises.">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <div id="loading-screen">
+    <p>PREPARING YOUR UNIVERSE</p>
+    <div class="loading-line"></div>
+  </div>
+
+  <main id="universe-container">
+
+    <header class="universe-header">
+      <p class="eyebrow">A WORLD OF MEMORIES</p>
+      <h1>The Unwritten Universe</h1>
+      <p class="subtitle">
+        Every star has a story. Every orbit holds a memory.
+      </p>
+    </header>
+
+    <div id="universe"></div>
+
+    <div class="navigation-hint">
+      DRAG TO EXPLORE · TAP A PLANET TO DISCOVER
+    </div>
+
+    <div id="chapter-info" class="chapter-info">
+      <button id="close-chapter" aria-label="Close chapter">×</button>
+      <p id="chapter-label">A MEMORY AWAITS</p>
+      <h2 id="chapter-title">Unknown Chapter</h2>
+      <p id="chapter-description">
+        Somewhere in this universe, a story is waiting.
+      </p>
+      <button id="explore-chapter">EXPLORE MEMORY</button>
+    </div>
+
+  </main>
+
+  <script type="module" src="./js/universe.js"></script>
+
+</body>
+</html>
