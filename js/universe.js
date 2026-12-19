@@ -255,6 +255,70 @@ cinematicStyle.textContent = `
     transform: scale(90);
   }
 
+  #wormhole-caption {
+    position: absolute;
+    color: #f1d9ff;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #d7a1ff;
+    text-align: center;
+  }
+
+  /* HYPERSPACE STARS */
+
+  #hyperspace-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  #wormhole-overlay.active #hyperspace-stars {
+    opacity: 1;
+  }
+
+  .hyperspace-star {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: var(--length);
+    border-radius: 50%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0),
+      var(--star-color),
+      white
+    );
+    box-shadow: 0 0 8px var(--star-color);
+    opacity: 0;
+    transform: translate3d(0,0,0) scaleY(0.2);
+    animation: starRush var(--duration) linear infinite;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes starRush {
+    0% {
+      opacity: 0;
+      transform: translate3d(0,0,0) scaleY(0.2);
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform:
+        translate3d(var(--move-x), var(--move-y), 0)
+        scaleY(1.8);
+    }
+  }
+
+  /* CHAPTER WORLD */
+
   #chapter-world {
     position: fixed;
     inset: 0;
@@ -330,17 +394,14 @@ cinematicStyle.textContent = `
   }
 
   @keyframes chapterReveal {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  #wormhole-caption {
-    position: absolute;
-    color: #f1d9ff;
-    font-family: Georgia, serif;
-    font-size: 18px;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px #d7a1ff;
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 `;
 
