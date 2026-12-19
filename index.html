@@ -47,7 +47,12 @@
 
   </main>
 
-  <script type="module" src="./js/universe.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
 
-</body>
-</html>
+<script type="module" src="./js/universe.js"></script>
