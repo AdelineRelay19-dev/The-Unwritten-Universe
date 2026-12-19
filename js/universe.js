@@ -409,12 +409,51 @@ document.head.appendChild(cinematicStyle);
 
 const wormhole = document.createElement("div");
 wormhole.id = "wormhole-overlay";
+
 wormhole.innerHTML = `
+  <div id="hyperspace-stars"></div>
   <div id="wormhole-ring"></div>
   <div id="wormhole-caption">TRAVELLING THROUGH TIME</div>
 `;
 
 document.body.appendChild(wormhole);
+
+// Create the moving hyperspace stars
+
+const hyperspaceStars = document.getElementById("hyperspace-stars");
+
+const starColors = [
+  "#ffffff",
+  "#d9a6ff",
+  "#ffb9e8",
+  "#8edbff",
+  "#c69bff"
+];
+
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement("div");
+
+  star.className = "hyperspace-star";
+
+  const angle = Math.random() * Math.PI * 2;
+  const distance = 450 + Math.random() * 550;
+
+  const moveX = Math.cos(angle) * distance;
+  const moveY = Math.sin(angle) * distance;
+
+  star.style.setProperty("--move-x", `${moveX}px`);
+  star.style.setProperty("--move-y", `${moveY}px`);
+  star.style.setProperty("--length", `${30 + Math.random() * 100}px`);
+  star.style.setProperty("--duration", `${0.45 + Math.random() * 0.9}s`);
+  star.style.setProperty("--delay", `${Math.random() * 2}s`);
+
+  star.style.setProperty(
+    "--star-color",
+    starColors[Math.floor(Math.random() * starColors.length)]
+  );
+
+  hyperspaceStars.appendChild(star);
+}
 
 const chapterWorld = document.createElement("div");
 chapterWorld.id = "chapter-world";
