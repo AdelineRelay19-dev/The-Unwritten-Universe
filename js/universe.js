@@ -233,10 +233,23 @@ cinematicStyle.textContent = `
     align-items: center;
     justify-content: center;
   }
+  
+#wormhole-overlay.active {
+  opacity: 1;
+}
 
-  #wormhole-overlay.active {
-    opacity: 1;
-  }
+#wormhole-overlay.traveling {
+  opacity: 1;
+}
+
+#wormhole-overlay.traveling #hyperspace-stars {
+  opacity: 1;
+}
+
+#wormhole-overlay.traveling #wormhole-ring,
+#wormhole-overlay.traveling #wormhole-caption {
+  opacity: 0;
+}
 
   #wormhole-ring {
     width: 20px;
@@ -524,6 +537,9 @@ function beginPlanetTravel(chapter, planet) {
 
   destinationTarget.copy(planetPosition);
 
+  // Start hyperspace stars immediately
+  wormhole.classList.add("traveling");
+
   controls.enabled = false;
   transitionTime = 0;
   transitionState = "approach";
@@ -636,8 +652,10 @@ function updateTransition(delta) {
 
   const hyperspace = document.getElementById("hyperspace-stars");
 
+  // CAMERA APPROACH + HYPERSPACE
   if (transitionState === "approach") {
-    hyperspace.style.setProperty("--travel-speed", "1");
+
+    hyperspace.style.setProperty("--travel-speed", "2.5");
 
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
@@ -656,24 +674,35 @@ function updateTransition(delta) {
     );
 
     if (progress >= 1) {
+      wormhole.classList.remove("traveling");
+
       transitionState = "wormhole";
       transitionTime = 0;
+
       wormhole.classList.add("active");
     }
   }
 
+  // ENTERING THE WORMHOLE
   else if (transitionState === "wormhole") {
-    hyperspace.style.setProperty("--travel-speed", "2.5");
+
+    hyperspace.style.setProperty("--travel-speed", "3.5");
 
     if (transitionTime >= 2.5) {
       wormhole.classList.remove("active");
+
+      hyperspace.style.setProperty("--travel-speed", "1");
+
       showChapterWorld(selectedChapter);
+
       transitionState = "chapter";
     }
   }
 
+  // RETURNING TO THE UNIVERSE
   else if (transitionState === "returning") {
-    hyperspace.style.setProperty("--travel-speed", "2");
+
+    hyperspace.style.setProperty("--travel-speed", "2.5");
 
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
@@ -693,6 +722,10 @@ function updateTransition(delta) {
 
     if (progress >= 1) {
       wormhole.classList.remove("active");
+      wormhole.classList.remove("traveling");
+
+      hyperspace.style.setProperty("--travel-speed", "1");
+
       chapterWorld.classList.remove("visible");
 
       controls.enabled = true;
