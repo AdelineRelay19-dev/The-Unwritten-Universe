@@ -220,6 +220,9 @@ chapters.forEach(createPlanet);
 const cinematicStyle = document.createElement("style");
 
 cinematicStyle.textContent = `
+
+  /* WORMHOLE OVERLAY */
+
   #wormhole-overlay {
     position: fixed;
     inset: 0;
@@ -233,23 +236,23 @@ cinematicStyle.textContent = `
     align-items: center;
     justify-content: center;
   }
-  
-#wormhole-overlay.active {
-  opacity: 1;
-}
 
-#wormhole-overlay.traveling {
-  opacity: 1;
-}
+  #wormhole-overlay.active {
+    opacity: 1;
+  }
 
-#wormhole-overlay.traveling #hyperspace-stars {
-  opacity: 1;
-}
+  #wormhole-overlay.traveling {
+    opacity: 1;
+  }
 
-#wormhole-overlay.traveling #wormhole-ring,
-#wormhole-overlay.traveling #wormhole-caption {
-  opacity: 0;
-}
+  #wormhole-overlay.traveling #hyperspace-stars {
+    opacity: 1;
+  }
+
+  #wormhole-overlay.traveling #wormhole-ring,
+  #wormhole-overlay.traveling #wormhole-caption {
+    opacity: 0;
+  }
 
   #wormhole-ring {
     width: 20px;
@@ -276,42 +279,43 @@ cinematicStyle.textContent = `
     letter-spacing: 3px;
     text-shadow: 0 0 20px #d7a1ff;
     text-align: center;
+    transition: opacity 0.4s ease;
   }
 
   /* HYPERSPACE STARS */
-  
-#hyperspace-stars {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  opacity: 0;
-  --travel-speed: 1;
-  transition: opacity 0.5s ease;
-}
 
-#wormhole-overlay.active #hyperspace-stars {
-  opacity: 1;
-}
+  #hyperspace-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    --travel-speed: 1;
+    transition: opacity 0.5s ease;
+  }
 
-.hyperspace-star {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 2px;
-  height: var(--length);
-  border-radius: 50%;
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0),
-    var(--star-color),
-    white
-  );
-  box-shadow: 0 0 8px var(--star-color);
-  opacity: 0;
-  transform: translate3d(0,0,0) scaleY(0.2);
-  animation: starRush calc(var(--duration) / var(--travel-speed, 1)) linear infinite;
-  animation-delay: var(--delay);
-}
+  #wormhole-overlay.active #hyperspace-stars {
+    opacity: 1;
+  }
+
+  .hyperspace-star {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: var(--length);
+    border-radius: 50%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0),
+      var(--star-color),
+      white
+    );
+    box-shadow: 0 0 8px var(--star-color);
+    opacity: 0;
+    transform: translate3d(0,0,0) scaleY(0.2);
+    animation: starRush calc(var(--duration) / var(--travel-speed, 1)) linear infinite;
+    animation-delay: var(--delay);
+  }
 
   @keyframes starRush {
     0% {
@@ -421,6 +425,11 @@ cinematicStyle.textContent = `
 
 document.head.appendChild(cinematicStyle);
 
+
+// =====================================
+// WORMHOLE ELEMENT
+// =====================================
+
 const wormhole = document.createElement("div");
 wormhole.id = "wormhole-overlay";
 
@@ -432,7 +441,10 @@ wormhole.innerHTML = `
 
 document.body.appendChild(wormhole);
 
-// Create the moving hyperspace stars
+
+// =====================================
+// CREATE HYPERSPACE STARS
+// =====================================
 
 const hyperspaceStars = document.getElementById("hyperspace-stars");
 
@@ -444,22 +456,34 @@ const starColors = [
   "#c69bff"
 ];
 
-for (let i = 0; i < 120; i++) {
+for (let i = 0; i < 75; i++) {
   const star = document.createElement("div");
 
   star.className = "hyperspace-star";
 
   const angle = Math.random() * Math.PI * 2;
-  const distance = 450 + Math.random() * 550;
+  const distance = 600 + Math.random() * 500;
 
   const moveX = Math.cos(angle) * distance;
   const moveY = Math.sin(angle) * distance;
 
   star.style.setProperty("--move-x", `${moveX}px`);
   star.style.setProperty("--move-y", `${moveY}px`);
-  star.style.setProperty("--length", `${30 + Math.random() * 100}px`);
-  star.style.setProperty("--duration", `${0.45 + Math.random() * 0.9}s`);
-  star.style.setProperty("--delay", `${Math.random() * 2}s`);
+
+  star.style.setProperty(
+    "--length",
+    `${55 + Math.random() * 85}px`
+  );
+
+  star.style.setProperty(
+    "--duration",
+    `${0.9 + Math.random() * 0.5}s`
+  );
+
+  star.style.setProperty(
+    "--delay",
+    `${Math.random() * 0.25}s`
+  );
 
   star.style.setProperty(
     "--star-color",
@@ -469,11 +493,17 @@ for (let i = 0; i < 120; i++) {
   hyperspaceStars.appendChild(star);
 }
 
+
+// =====================================
+// CHAPTER WORLD ELEMENT
+// =====================================
+
 const chapterWorld = document.createElement("div");
 chapterWorld.id = "chapter-world";
 
 chapterWorld.innerHTML = `
   <button id="return-universe">← Return to Universe</button>
+
   <div id="chapter-world-content">
     <div class="world-label">A NEW WORLD AWAITS</div>
     <h1 id="world-title"></h1>
@@ -503,13 +533,7 @@ const startCameraPosition = new THREE.Vector3();
 const startCameraTarget = new THREE.Vector3();
 
 function showChapterWorld(chapter) {
-  selectedChapter = chapter;
-
-  document.getElementById("world-title").textContent = chapter.title;
-  document.getElementById("world-description").textContent = chapter.description;
-  document.getElementById("world-extra").style.display = "none";
-
-  chapterWorld.style.setProperty("--chapter-color", chapter.color);
+  selectedChapter = chapter;chapter-color", chapter.color);
   chapterWorld.classList.add("visible");
 }
 
