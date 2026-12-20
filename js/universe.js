@@ -266,38 +266,39 @@ cinematicStyle.textContent = `
   }
 
   /* HYPERSPACE STARS */
+  
+#hyperspace-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  --travel-speed: 1;
+  transition: opacity 0.5s ease;
+}
 
-  #hyperspace-stars {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-  }
+#wormhole-overlay.active #hyperspace-stars {
+  opacity: 1;
+}
 
-  #wormhole-overlay.active #hyperspace-stars {
-    opacity: 1;
-  }
-
-  .hyperspace-star {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 2px;
-    height: var(--length);
-    border-radius: 50%;
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0),
-      var(--star-color),
-      white
-    );
-    box-shadow: 0 0 8px var(--star-color);
-    opacity: 0;
-    transform: translate3d(0,0,0) scaleY(0.2);
-    animation: starRush var(--duration) linear infinite;
-    animation-delay: var(--delay);
-  }
+.hyperspace-star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: var(--length);
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    var(--star-color),
+    white
+  );
+  box-shadow: 0 0 8px var(--star-color);
+  opacity: 0;
+  transform: translate3d(0,0,0) scaleY(0.2);
+  animation: starRush calc(var(--duration) / var(--travel-speed, 1)) linear infinite;
+  animation-delay: var(--delay);
+}
 
   @keyframes starRush {
     0% {
