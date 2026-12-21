@@ -25,7 +25,7 @@ const renderer = new THREE.WebGLRenderer({
   alpha: false
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -102,7 +102,7 @@ scene.add(sunGlow);
 const starGeometry = new THREE.BufferGeometry();
 const starPositions = [];
 
-for (let i = 0; i < 1600; i++) {
+for (let i = 0; i < 1200; i++) {
   starPositions.push(
     (Math.random() - 0.5) * 100,
     (Math.random() - 0.5) * 70,
@@ -221,31 +221,21 @@ const cinematicStyle = document.createElement("style");
 
 cinematicStyle.textContent = `
 
-  /* WORMHOLE OVERLAY */
-
   #wormhole-overlay {
     position: fixed;
     inset: 0;
     z-index: 1000;
     pointer-events: none;
     opacity: 0;
-    background:
-      radial-gradient(circle, transparent 0%, #160c35 35%, #05030f 100%);
-    transition: opacity 1.2s ease;
+    background: radial-gradient(circle, transparent 0%, #160c35 35%, #05030f 100%);
+    transition: opacity 1s ease;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  #wormhole-overlay.active {
-    opacity: 1;
-  }
-
+  #wormhole-overlay.active,
   #wormhole-overlay.traveling {
-    opacity: 1;
-  }
-
-  #wormhole-overlay.traveling #hyperspace-stars {
     opacity: 1;
   }
 
@@ -282,18 +272,16 @@ cinematicStyle.textContent = `
     transition: opacity 0.4s ease;
   }
 
-  /* HYPERSPACE STARS */
-
   #hyperspace-stars {
     position: absolute;
     inset: 0;
     overflow: hidden;
     opacity: 0;
-    --travel-speed: 1;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.4s ease;
   }
 
-  #wormhole-overlay.active #hyperspace-stars {
+  #wormhole-overlay.active #hyperspace-stars,
+  #wormhole-overlay.traveling #hyperspace-stars {
     opacity: 1;
   }
 
@@ -306,14 +294,13 @@ cinematicStyle.textContent = `
     border-radius: 50%;
     background: linear-gradient(
       to bottom,
-      rgba(255,255,255,0),
+      transparent,
       var(--star-color),
       white
     );
     box-shadow: 0 0 8px var(--star-color);
     opacity: 0;
-    transform: translate3d(0,0,0) scaleY(0.2);
-    animation: starRush calc(var(--duration) / var(--travel-speed, 1)) linear infinite;
+    animation: starRush var(--duration) linear infinite;
     animation-delay: var(--delay);
   }
 
@@ -329,13 +316,9 @@ cinematicStyle.textContent = `
 
     100% {
       opacity: 0;
-      transform:
-        translate3d(var(--move-x), var(--move-y), 0)
-        scaleY(1.8);
+      transform: translate3d(var(--move-x), var(--move-y), 0) scaleY(2);
     }
   }
-
-  /* CHAPTER WORLD */
 
   #chapter-world {
     position: fixed;
@@ -425,7 +408,6 @@ cinematicStyle.textContent = `
 
 document.head.appendChild(cinematicStyle);
 
-
 // =====================================
 // WORMHOLE ELEMENT
 // =====================================
@@ -441,7 +423,6 @@ wormhole.innerHTML = `
 
 document.body.appendChild(wormhole);
 
-
 // =====================================
 // CREATE HYPERSPACE STARS
 // =====================================
@@ -456,7 +437,7 @@ const starColors = [
   "#c69bff"
 ];
 
-for (let i = 0; i < 75; i++) {
+for (let i = 0; i < 60; i++) {
   const star = document.createElement("div");
 
   star.className = "hyperspace-star";
@@ -464,26 +445,15 @@ for (let i = 0; i < 75; i++) {
   const angle = Math.random() * Math.PI * 2;
   const distance = 600 + Math.random() * 500;
 
-  const moveX = Math.cos(angle) * distance;
-  const moveY = Math.sin(angle) * distance;
+  star.style.setProperty("--move-x", `${Math.cos(angle) * distance}px`);
+  star.style.setProperty("--move-y", `${Math.sin(angle) * distance}px`);
+  star.style.setProperty("--length", `${55 + Math.random() * 85}px`);
 
-  star.style.setProperty("--move-x", `${moveX}px`);
-  star.style.setProperty("--move-y", `${moveY}px`);
+  const duration = 0.7 + Math.random() * 0.6;
+  star.dataset.baseDuration = duration;
 
-  star.style.setProperty(
-    "--length",
-    `${55 + Math.random() * 85}px`
-  );
-
-  star.style.setProperty(
-    "--duration",
-    `${0.9 + Math.random() * 0.5}s`
-  );
-
-  star.style.setProperty(
-    "--delay",
-    `${Math.random() * 0.25}s`
-  );
+  star.style.animationDuration = `${duration}s`;
+  star.style.animationDelay = `${Math.random() * 0.25}s`;
 
   star.style.setProperty(
     "--star-color",
@@ -493,6 +463,12 @@ for (let i = 0; i < 75; i++) {
   hyperspaceStars.appendChild(star);
 }
 
+function setHyperspaceSpeed(speed) {
+  document.querySelectorAll(".hyperspace-star").forEach(star => {
+    const base = Number(star.dataset.baseDuration);
+    star.style.animationDuration = `${base / speed}s`;
+  });
+}
 
 // =====================================
 // CHAPTER WORLD ELEMENT
@@ -533,7 +509,13 @@ const startCameraPosition = new THREE.Vector3();
 const startCameraTarget = new THREE.Vector3();
 
 function showChapterWorld(chapter) {
-  selectedChapter = chapter;chapter-color", chapter.color);
+  selectedChapter = chapter;
+
+  document.getElementById("world-title").textContent = chapter.title;
+  document.getElementById("world-description").textContent = chapter.description;
+  document.getElementById("world-extra").style.display = "none";
+
+  chapterWorld.style.setProperty("--chapter-color", chapter.color);
   chapterWorld.classList.add("visible");
 }
 
@@ -561,7 +543,6 @@ function beginPlanetTravel(chapter, planet) {
 
   destinationTarget.copy(planetPosition);
 
-  // Start hyperspace stars immediately
   wormhole.classList.add("traveling");
 
   controls.enabled = false;
@@ -579,14 +560,19 @@ function returnToUniverse() {
   transitionState = "returning";
 }
 
-document.getElementById("return-universe").addEventListener("click", returnToUniverse);
+document.getElementById("return-universe").addEventListener(
+  "click",
+  returnToUniverse
+);
 
 document.getElementById("world-explore").addEventListener("click", () => {
   if (!selectedChapter) return;
 
   const extra = document.getElementById("world-extra");
+
   extra.textContent =
     "This memory is waiting to be written. Its full story will be revealed soon.";
+
   extra.style.display = "block";
 });
 
@@ -612,8 +598,8 @@ renderer.domElement.addEventListener("pointercancel", () => {
 });
 
 renderer.domElement.addEventListener("pointerup", event => {
-
   if (!pointerStarted) return;
+
   pointerStarted = false;
 
   if (transitionState !== "idle") return;
@@ -625,31 +611,22 @@ renderer.domElement.addEventListener("pointerup", event => {
 
   if (moved > 12) return;
 
-  // Get the actual canvas position and dimensions
   const rect = renderer.domElement.getBoundingClientRect();
 
   if (!rect.width || !rect.height) return;
 
-  // Calculate tap position relative to the canvas
   pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointer, camera);
 
-  // Check the planets and their atmosphere meshes
   const objects = planets.map(item => item.planet);
-
   const intersections = raycaster.intersectObjects(objects, true);
 
   if (intersections.length > 0) {
-
     let selectedObject = intersections[0].object;
 
-    // Find the actual planet if the atmosphere was touched
-    while (
-      selectedObject &&
-      !selectedObject.userData.chapter
-    ) {
+    while (selectedObject && !selectedObject.userData.chapter) {
       selectedObject = selectedObject.parent;
     }
 
@@ -660,7 +637,6 @@ renderer.domElement.addEventListener("pointerup", event => {
       );
     }
   }
-
 }, true);
 
 // =====================================
@@ -674,12 +650,8 @@ function updateTransition(delta) {
 
   transitionTime += delta;
 
-  const hyperspace = document.getElementById("hyperspace-stars");
-
-  // CAMERA APPROACH + HYPERSPACE
   if (transitionState === "approach") {
-
-    hyperspace.style.setProperty("--travel-speed", "2.5");
+    setHyperspaceSpeed(2.5);
 
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
@@ -707,15 +679,13 @@ function updateTransition(delta) {
     }
   }
 
-  // ENTERING THE WORMHOLE
   else if (transitionState === "wormhole") {
-
-    hyperspace.style.setProperty("--travel-speed", "3.5");
+    setHyperspaceSpeed(3.5);
 
     if (transitionTime >= 2.5) {
       wormhole.classList.remove("active");
 
-      hyperspace.style.setProperty("--travel-speed", "1");
+      setHyperspaceSpeed(1);
 
       showChapterWorld(selectedChapter);
 
@@ -723,10 +693,8 @@ function updateTransition(delta) {
     }
   }
 
-  // RETURNING TO THE UNIVERSE
   else if (transitionState === "returning") {
-
-    hyperspace.style.setProperty("--travel-speed", "2.5");
+    setHyperspaceSpeed(2.5);
 
     const duration = 1.8;
     const progress = Math.min(transitionTime / duration, 1);
@@ -748,7 +716,7 @@ function updateTransition(delta) {
       wormhole.classList.remove("active");
       wormhole.classList.remove("traveling");
 
-      hyperspace.style.setProperty("--travel-speed", "1");
+      setHyperspaceSpeed(1);
 
       chapterWorld.classList.remove("visible");
 
@@ -799,7 +767,7 @@ window.addEventListener("resize", () => {
   camera.updateProjectionMatrix();
 
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 });
 
 // =====================================
