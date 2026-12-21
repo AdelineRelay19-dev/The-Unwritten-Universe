@@ -931,4 +931,117 @@ function updateTransition(delta) {
 
       showChapterWorld(selectedChapter);
 
-      transit
+      transitionState = "chapter";
+      transitionTime = 0;
+    }
+  }
+
+  // RETURN JOURNEY
+
+  else if (transitionState === "returning") {
+    setHyperspaceSpeed(2.5);
+
+    const duration = 1.8;
+
+    const progress = Math.min(
+      transitionTime / duration,
+      1
+    );
+
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    camera.position.lerpVectors(
+      destinationPosition,
+      savedCameraPosition,
+      eased
+    );
+
+    controls.target.lerpVectors(
+      destinationTarget,
+      savedCameraTarget,
+      eased
+    );
+
+    if (progress >= 1) {
+      wormhole.classList.remove("active");
+      wormhole.classList.remove("traveling");
+
+      setHyperspaceSpeed(1);
+
+      chapterWorld.classList.remove("visible");
+
+      controls.enabled = true;
+      controls.update();
+
+      transitionState = "idle";
+      transitionTime = 0;
+    }
+  }
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = clock.getDelta();
+  const elapsed = clock.elapsedTime;
+
+  sun.rotation.y += 0.002;
+
+  sunGlow.material.opacity =
+    0.75 + Math.sin(elapsed * 2) * 0.15;
+
+  stars.rotation.y += 0.00015;
+
+  if (transitionState === "idle") {
+    planets.forEach(({ orbit, planet, chapter }) => {
+      orbit.rotation.y += chapter.speed * delta * 0.1;
+      planet.rotation.y += 0.006;
+    });
+
+    controls.update();
+  }
+
+  updateTransition(delta);
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// =====================================
+// 11. MOBILE SCREEN RESIZING
+// =====================================
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 1.5)
+  );
+});
+
+// =====================================
+// 12. FINISH LOADING SCREEN
+// =====================================
+
+window.addEventListener("load", () => {
+  const loadingScreen = document.getElementById("loading-screen");
+
+  if (!loadingScreen) return;
+
+  setTimeout(() => {
+    loadingScreen.style.opacity = "0";
+    loadingScreen.style.pointerEvents = "none";
+
+    setTimeout(() => {
+      loadingScreen.remove();
+    }, 850);
+  }, 700);
+});
