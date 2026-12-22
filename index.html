@@ -14,11 +14,13 @@
 
 <body>
 
+  <!-- INITIAL LOADING -->
   <div id="loading-screen">
     <p>PREPARING YOUR UNIVERSE</p>
     <div class="loading-line"></div>
   </div>
 
+  <!-- EXISTING UNIVERSE -->
   <main id="universe-container">
 
     <header class="universe-header">
@@ -47,12 +49,228 @@
 
   </main>
 
-  <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-  }
-}
-</script>
+  <!-- =====================================
+       THE SIX STARS UNLOCKING EXPERIENCE
+  ====================================== -->
 
-<script type="module" src="./js/universe.js"></script>
+  <section id="journey-screen" aria-label="The Six Stars of Her Universe">
+
+    <div class="journey-background"></div>
+
+    <header class="journey-header">
+      <p class="journey-eyebrow">A LITTLE JOURNEY BEFORE THE MAGIC</p>
+
+      <h1>The Six Stars</h1>
+
+      <p class="journey-subtitle">
+        Six little questions. Six pieces of a universe.
+      </p>
+
+      <p class="journey-instruction">
+        Find the stars and discover the answers.
+      </p>
+    </header>
+
+    <!-- CONSTELLATION AREA -->
+
+    <div id="constellation-area">
+
+      <svg
+        id="constellation-lines"
+        viewBox="0 0 360 420"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+
+        <!-- Lines will illuminate as answers are completed -->
+
+        <path class="constellation-path" data-line="1"
+          d="M 55 65 L 180 115" />
+
+        <path class="constellation-path" data-line="2"
+          d="M 305 65 L 180 115" />
+
+        <path class="constellation-path" data-line="3"
+          d="M 180 115 L 65 240" />
+
+        <path class="constellation-path" data-line="4"
+          d="M 180 115 L 295 240" />
+
+        <path class="constellation-path" data-line="5"
+          d="M 65 240 L 180 345" />
+
+        <path class="constellation-path" data-line="6"
+          d="M 295 240 L 180 345" />
+
+      </svg>
+
+      <!-- STAR 1 -->
+
+      <button
+        class="question-star star-1"
+        data-star="1"
+        aria-label="Open question one"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">01</span>
+      </button>
+
+      <!-- STAR 2 -->
+
+      <button
+        class="question-star star-2"
+        data-star="2"
+        aria-label="Open question two"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">02</span>
+      </button>
+
+      <!-- STAR 3 -->
+
+      <button
+        class="question-star star-3"
+        data-star="3"
+        aria-label="Open question three"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">03</span>
+      </button>
+
+      <!-- STAR 4 -->
+
+      <button
+        class="question-star star-4"
+        data-star="4"
+        aria-label="Open question four"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">04</span>
+      </button>
+
+      <!-- STAR 5 -->
+
+      <button
+        class="question-star star-5"
+        data-star="5"
+        aria-label="Open question five"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">05</span>
+      </button>
+
+      <!-- STAR 6 -->
+
+      <button
+        class="question-star star-6"
+        data-star="6"
+        aria-label="Open question six"
+      >
+        <span class="star-symbol">✦</span>
+        <span class="star-number">06</span>
+      </button>
+
+      <!-- COSMIC KEY -->
+
+      <div id="cosmic-key-area">
+
+        <div class="key-glow"></div>
+
+        <button
+          id="cosmic-key"
+          disabled
+          aria-label="Cosmic key locked"
+        >
+          <span class="key-symbol">🗝</span>
+        </button>
+
+        <p id="key-status">THE KEY IS STILL ASLEEP</p>
+
+        <p id="star-progress">0 OF 6 STARS DISCOVERED</p>
+
+      </div>
+
+    </div>
+
+    <!-- QUESTION PANEL -->
+
+    <div
+      id="question-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="question-title"
+      hidden
+    >
+
+      <div class="question-card">
+
+        <p id="question-number">STAR 01</p>
+
+        <h2 id="question-title">
+          A little question awaits...
+        </h2>
+
+        <p id="question-clue"></p>
+
+        <input
+          id="answer-input"
+          type="text"
+          placeholder="Type your answer here..."
+          autocomplete="off"
+        >
+
+        <p id="answer-feedback" aria-live="polite"></p>
+
+        <button id="submit-answer">
+          UNLOCK STAR
+        </button>
+
+        <button id="close-question">
+          BACK TO CONSTELLATION
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- FINAL UNLOCK MESSAGE -->
+
+    <div id="unlock-message" hidden>
+
+      <div class="unlock-card">
+
+        <p class="unlock-eyebrow">ALL SIX STARS HAVE FOUND THEIR PLACE</p>
+
+        <h2>The Key Has Awakened</h2>
+
+        <p>
+          You remembered the little things about me, Chan.
+          How interesting. Now, let me show you a little universe
+          — my gift to you.
+        </p>
+
+        <button id="enter-universe">
+          UNLOCK THE UNIVERSE ✨
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- THREE.JS IMPORTS -->
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <script type="module" src="./js/universe.js"></script>
+
+</body>
+</html>
+
