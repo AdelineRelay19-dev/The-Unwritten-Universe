@@ -1045,3 +1045,202 @@ window.addEventListener("load", () => {
     }, 850);
   }, 700);
 });
+
+/* =========================================
+   13. THE CONSTELLATION QUIZ
+========================================= */
+
+const quizQuestions = [
+  {
+    title: "What's my favorite drink?",
+    clue: "Something simple that I enjoy drinking.",
+    answers: ["milk"]
+  },
+  {
+    title: "What do I like the most?",
+    clue: "Four letters. I can't concentrate without it.",
+    answers: ["food"]
+  },
+  {
+    title: "What did I burn when I was a kid?",
+    clue: "A little kitchen incident I almost got kicked out for.",
+    answers: ["cookie", "cookies"]
+  },
+  {
+    title: "What's my favorite color?",
+    clue: "One of two colors I love.",
+    answers: ["pink", "red"]
+  },
+  {
+    title: "Who's my favorite artist or singer?",
+    clue: "A singer known for telling stories through songs.",
+    answers: ["taylor swift"]
+  },
+  {
+    title: "Which song do I like most?",
+    clue: "A song about someone hoping to be noticed.",
+    answers: ["you belong with me"]
+  }
+];
+
+let activeQuestion = null;
+const completedQuestions = new Set();
+
+const journeyScreen = document.getElementById("journey-screen");
+const questionPanel = document.getElementById("question-panel");
+const questionNumber = document.getElementById("question-number");
+const questionTitle = document.getElementById("question-title");
+const questionClue = document.getElementById("question-clue");
+const answerInput = document.getElementById("answer-input");
+const answerFeedback = document.getElementById("answer-feedback");
+const submitAnswer = document.getElementById("submit-answer");
+const closeQuestion = document.getElementById("close-question");
+const starProgress = document.getElementById("star-progress");
+const cosmicKey = document.getElementById("cosmic-key");
+const keyStatus = document.getElementById("key-status");
+const unlockMessage = document.getElementById("unlock-message");
+const enterUniverse = document.getElementById("enter-universe");
+
+// OPEN QUESTION
+document.querySelectorAll(".question-star").forEach(star => {
+  star.addEventListener("click", () => {
+    const questionIndex = Number(star.dataset.star) - 1;
+
+    if (completedQuestions.has(questionIndex)) return;
+
+    activeQuestion = questionIndex;
+
+    questionNumber.textContent =
+      `STAR ${questionIndex + 1} OF 6`;
+
+    questionTitle.textContent =
+      quizQuestions[questionIndex].title;
+
+    questionClue.textContent =
+      quizQuestions[questionIndex].clue;
+
+    answerInput.value = "";
+    answerFeedback.textContent = "";
+
+    questionPanel.hidden = false;
+    answerInput.focus();
+  });
+});
+
+// CLOSE QUESTION
+closeQuestion.addEventListener("click", () => {
+  questionPanel.hidden = true;
+  activeQuestion = null;
+});
+
+// CHECK ANSWER
+function checkQuizAnswer() {
+  if (activeQuestion === null) return;
+
+  const userAnswer = answerInput.value
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+
+  if (!userAnswer) {
+    answerFeedback.textContent = "Your answer is still missing.";
+    return;
+  }
+
+  const correctAnswers =
+    quizQuestions[activeQuestion].answers;
+
+  if (correctAnswers.includes(userAnswer)) {
+    completedQuestions.add(activeQuestion);
+
+    const currentStar = document.querySelector(
+      `.question-star[data-star="${activeQuestion + 1}"]`
+    );
+
+    currentStar.classList.add("completed");
+
+    answerFeedback.textContent = "A star has awakened! ✨";
+
+    updateConstellation();
+
+    setTimeout(() => {
+      questionPanel.hidden = true;
+      activeQuestion = null;
+    }, 900);
+
+  } else {
+    answerFeedback.textContent =
+      "Not quite. Think about it again. ✨";
+  }
+}
+
+submitAnswer.addEventListener("click", checkQuizAnswer);
+
+answerInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    checkQuizAnswer();
+  }
+});
+
+// UPDATE CONSTELLATION
+function updateConstellation() {
+  const total = completedQuestions.size;
+
+  starProgress.textContent =
+    `${total} / 6 STARS AWAKENED`;
+
+  const paths = document.querySelectorAll(
+    "#constellation-lines path"
+  );
+
+  const connections = [
+    [0, 2],
+    [1, 2],
+    [2, 3],
+    [2, 4],
+    [3, 5],
+    [4, 5]
+  ];
+
+  paths.forEach((path, index) => {
+    const [first, second] = connections[index];
+
+    if (
+      completedQuestions.has(first) &&
+      completedQuestions.has(second)
+    ) {
+      path.classList.add("connected");
+    }
+  });
+
+  if (total === 6) {
+    unlockCosmicKey();
+  }
+}
+
+// UNLOCK COSMIC KEY
+function unlockCosmicKey() {
+  cosmicKey.disabled = false;
+  cosmicKey.classList.add("unlocked");
+
+  keyStatus.textContent =
+    "THE COSMIC KEY HAS AWAKENED";
+
+  cosmicKey.setAttribute(
+    "aria-label",
+    "Unlock the universe"
+  );
+}
+
+// COSMIC KEY CLICK
+cosmicKey.addEventListener("click", () => {
+  if (completedQuestions.size !== 6) return;
+
+  unlockMessage.hidden = false;
+});
+
+// ENTER THE UNIVERSE
+enterUniverse.addEventListener("click", () => {
+  unlockMessage.hidden = true;
+  journeyScreen.hidden = true;
+});
