@@ -1633,3 +1633,25 @@ function stopPanelDragging() {
 draggablePanel.addEventListener("pointerup", stopPanelDragging);
 draggablePanel.addEventListener("pointercancel", stopPanelDragging);
 
+/* =====================================
+   COSMIC KEY CLICK FIX
+===================================== */
+
+#cosmic-key-area {
+  position: relative;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+#cosmic-key {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.key-glow {
+  pointer-events: none;
+}
+   
