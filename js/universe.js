@@ -1234,7 +1234,9 @@ function unlockCosmicKey() {
 
 // COSMIC KEY CLICK
 cosmicKey.addEventListener("click", () => {
-  if (completedQuestions.size !== 6) return;
+  if (completedQuestions.size !== 6) {
+    return;
+  }
 
   unlockMessage.hidden = false;
 });
