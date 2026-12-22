@@ -1502,3 +1502,134 @@ input:focus-visible {
   position: relative;
   z-index: 1;
 }
+
+
+/* =====================================
+   FLOATING & DRAGGABLE QUESTION PANEL
+===================================== */
+
+#question-panel {
+  position: fixed !important;
+
+  top: 50% !important;
+  left: 50% !important;
+
+  transform: translate(-50%, -50%);
+
+  width: min(90%, 560px);
+  max-height: 82vh;
+  max-height: 82dvh;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  z-index: 9999 !important;
+
+  padding: 65px 24px 30px !important;
+
+  margin: 0 !important;
+
+  background: rgba(20, 12, 43, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(224, 174, 255, 0.4);
+  border-radius: 30px;
+
+  box-shadow:
+    0 0 35px rgba(203, 145, 255, 0.2),
+    0 0 80px rgba(203, 145, 255, 0.12);
+
+  cursor: default;
+}
+
+/* Drag area at the top of the panel */
+#question-panel.drag-ready {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#question-panel.dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+
+/* =====================================
+   14. DRAGGABLE QUESTION PANEL
+===================================== */
+
+const draggablePanel =
+  document.getElementById("question-panel");
+
+let panelDragging = false;
+let panelMoved = false;
+
+let dragStartX = 0;
+let dragStartY = 0;
+let panelStartX = 0;
+let panelStartY = 0;
+
+draggablePanel.addEventListener("pointerdown", event => {
+  // Drag only from the top area
+  // Avoid interfering with the close button.
+  if (event.clientY > draggablePanel.getBoundingClientRect().top + 55) {
+    return;
+  }
+
+  if (event.target.closest("button")) return;
+
+  const rect = draggablePanel.getBoundingClientRect();
+
+  panelDragging = true;
+  panelMoved = false;
+
+  dragStartX = event.clientX;
+  dragStartY = event.clientY;
+
+  panelStartX = rect.left;
+  panelStartY = rect.top;
+
+  draggablePanel.style.left = `${rect.left}px`;
+  draggablePanel.style.top = `${rect.top}px`;
+  draggablePanel.style.transform = "none";
+
+  draggablePanel.classList.add("dragging");
+
+  draggablePanel.setPointerCapture(event.pointerId);
+});
+
+draggablePanel.addEventListener("pointermove", event => {
+  if (!panelDragging) return;
+
+  const moveX = event.clientX - dragStartX;
+  const moveY = event.clientY - dragStartY;
+
+  if (Math.abs(moveX) + Math.abs(moveY) > 4) {
+    panelMoved = true;
+  }
+
+  const maxX = window.innerWidth - draggablePanel.offsetWidth;
+  const maxY = window.innerHeight - draggablePanel.offsetHeight;
+
+  const newX = Math.max(
+    0,
+    Math.min(maxX, panelStartX + moveX)
+  );
+
+  const newY = Math.max(
+    0,
+    Math.min(maxY, panelStartY + moveY)
+  );
+
+  draggablePanel.style.left = `${newX}px`;
+  draggablePanel.style.top = `${newY}px`;
+});
+
+function stopPanelDragging() {
+  panelDragging = false;
+  draggablePanel.classList.remove("dragging");
+}
+
+draggablePanel.addEventListener("pointerup", stopPanelDragging);
+draggablePanel.addEventListener("pointercancel", stopPanelDragging);
+
