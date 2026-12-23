@@ -2097,3 +2097,33 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   }
 }
 
+/* =====================================
+   CHRISTMAS LOADING SCREEN TRANSITION
+===================================== */
+
+#christmas-loading-screen {
+  opacity: 1;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+#christmas-loading-screen.christmas-loading-exit {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+#journey-screen.journey-enter {
+  animation: constellationReveal 1.2s ease both;
+}
+
+@keyframes constellationReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
