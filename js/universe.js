@@ -1314,7 +1314,7 @@ function runChristmasMystery() {
 
   mysteryButton.disabled = true;
 
-  const duration = 12000;
+  const duration = 36000;
   let startTime = null;
 
   function animate(timestamp) {
