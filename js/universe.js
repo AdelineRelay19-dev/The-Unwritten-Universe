@@ -1361,16 +1361,3 @@ if (startChristmasButton) {
     startChristmasLoading();
   });
 }
-
-/* START LOADING WHEN BUTTON IS PRESSED */
-
-const startChristmasButton = document.getElementById(
-  "start-christmas-loading"
-);
-
-if (startChristmasButton) {
-  startChristmasButton.addEventListener("click", () => {
-    christmasScreen.classList.add("loading-started");
-    startChristmasLoading();
-  });
-}
