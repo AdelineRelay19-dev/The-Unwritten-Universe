@@ -2127,3 +2127,49 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
     transform: scale(1);
   }
 }
+
+/* CHRISTMAS START BUTTON */
+
+#start-christmas-loading {
+  display: block;
+  margin: 25px auto;
+  padding: 14px 32px;
+
+  color: #fff5ff;
+  background: linear-gradient(135deg, #a65bc9, #e58cbd);
+
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  box-shadow: 0 0 20px rgba(235,160,255,0.35);
+
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#start-christmas-loading:active {
+  transform: scale(0.95);
+}
+
+#christmas-loading-screen:not(.loading-started)
+.christmas-progress-number,
+#christmas-loading-screen:not(.loading-started)
+.christmas-progress-track,
+#christmas-loading-screen:not(.loading-started)
+#christmas-loading-status,
+#christmas-loading-screen:not(.loading-started)
+.loading-sparkles,
+#christmas-loading-screen:not(.loading-started)
+.christmas-loading-footer {
+  display: none;
+}
+
+#christmas-loading-screen.loading-started
+#start-christmas-loading {
+  display: none;
+}
+   
