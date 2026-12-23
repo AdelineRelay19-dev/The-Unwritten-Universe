@@ -2192,3 +2192,18 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
 .christmas-lights {
   pointer-events: none;
 }
+
+/* =========================================
+   SCREEN VISIBILITY FIX
+========================================= */
+
+/* Hide the universe until it is unlocked */
+#universe-container {
+  display: none;
+}
+
+/* Show the universe only after unlocking */
+#universe-container.universe-visible {
+  display: block;
+}
+   
