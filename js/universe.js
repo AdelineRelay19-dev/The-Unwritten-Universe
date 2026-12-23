@@ -1245,6 +1245,12 @@ cosmicKey.addEventListener("click", () => {
 enterUniverse.addEventListener("click", () => {
   unlockMessage.hidden = true;
   journeyScreen.hidden = true;
+
+  const universeContainer = document.getElementById(
+    "universe-container"
+  );
+
+  universeContainer.style.display = "block";
 });
 
 
