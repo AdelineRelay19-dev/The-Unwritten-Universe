@@ -1247,7 +1247,6 @@ enterUniverse.addEventListener("click", () => {
   journeyScreen.hidden = true;
 });
 
-
 /* =========================================
    15. CHRISTMAS MYSTERY LOADING ANIMATION
 ========================================= */
@@ -1357,7 +1356,16 @@ const startChristmasButton = document.getElementById(
 
 if (startChristmasButton) {
   startChristmasButton.addEventListener("click", () => {
+
+    console.log("CHRISTMAS BUTTON CLICKED!");
+
+    christmasStatus.textContent = "Button detected! Starting...";
+
     christmasScreen.classList.add("loading-started");
+
     startChristmasLoading();
+
   });
+} else {
+  console.error("START BUTTON NOT FOUND!");
 }
