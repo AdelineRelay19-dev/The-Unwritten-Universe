@@ -2173,3 +2173,22 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   display: none;
 }
    
+/* CHRISTMAS BUTTON CLICK FIX */
+
+.christmas-loading-content {
+  position: relative;
+  z-index: 20;
+}
+
+#start-christmas-loading {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.christmas-decorations,
+.christmas-snow,
+.christmas-lights {
+  pointer-events: none;
+}
