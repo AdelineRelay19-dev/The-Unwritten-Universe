@@ -1349,14 +1349,15 @@ function startChristmasLoading() {
   requestAnimationFrame(animateLoading);
 }
 
-// START AFTER THE PAGE IS READY
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    startChristmasLoading,
-    { once: true }
-  );
-} else {
-  startChristmasLoading();
-}
+// WAIT FOR THE USER TO PRESS THE START BUTTON
 
+const startChristmasButton = document.getElementById(
+  "start-christmas-loading"
+);
+
+if (startChristmasButton) {
+  startChristmasButton.addEventListener("click", () => {
+    christmasScreen.classList.add("loading-started");
+    startChristmasLoading();
+  });
+}
