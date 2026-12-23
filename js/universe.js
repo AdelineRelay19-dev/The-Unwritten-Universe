@@ -1246,3 +1246,144 @@ enterUniverse.addEventListener("click", () => {
   unlockMessage.hidden = true;
   journeyScreen.hidden = true;
 });
+
+
+/* =========================================
+   15. CHRISTMAS MYSTERY LOADING
+========================================= */
+
+const mysteryScreen = document.getElementById(
+  "christmas-loading-screen"
+);
+
+const mysteryButton = document.getElementById(
+  "start-christmas-loading"
+);
+
+const mysteryProgress = document.getElementById(
+  "christmas-progress"
+);
+
+const mysteryFill = document.getElementById(
+  "christmas-progress-fill"
+);
+
+const mysteryStatus = document.getElementById(
+  "christmas-loading-status"
+);
+
+const mysteryJourney = document.getElementById(
+  "journey-screen"
+);
+
+const mysteryMessages = [
+  { progress: 1, message: "Hey, you!" },
+  { progress: 10, message: "Finally it's done" },
+  { progress: 19, message: "Did you know how many nights I've been up for this" },
+  { progress: 28, message: "My back hurts 🙄" },
+  { progress: 37, message: "But, I did it because you've been a...." },
+  { progress: 46, message: "Good boy" },
+  { progress: 55, message: "Just..wait." },
+  { progress: 64, message: "Almost done.." },
+  { progress: 73, message: "I'm sure my gift is much better!" },
+  { progress: 82, message: "I hope you like it." },
+  { progress: 91, message: "You have to be smart this time." },
+  { progress: 100, message: "Good luck, Channy!" }
+];
+
+let mysteryStarted = false;
+
+function runChristmasMystery() {
+
+  if (mysteryStarted) return;
+
+  if (
+    !mysteryScreen ||
+    !mysteryProgress ||
+    !mysteryFill ||
+    !mysteryStatus ||
+    !mysteryJourney
+  ) {
+    console.error("Christmas loading elements are missing.");
+    return;
+  }
+
+  mysteryStarted = true;
+
+  mysteryScreen.classList.add("loading-started");
+
+  mysteryButton.disabled = true;
+
+  const duration = 12000;
+  let startTime = null;
+
+  function animate(timestamp) {
+
+    if (startTime === null) {
+      startTime = timestamp;
+    }
+
+    const elapsed = timestamp - startTime;
+
+    const percentage = Math.min(
+      100,
+      Math.floor((elapsed / duration) * 100) + 1
+    );
+
+    mysteryProgress.textContent = percentage;
+
+    mysteryFill.style.width = percentage + "%";
+
+    let currentMessage = mysteryMessages[0].message;
+
+    for (const item of mysteryMessages) {
+      if (percentage >= item.progress) {
+        currentMessage = item.message;
+      }
+    }
+
+    mysteryStatus.textContent = currentMessage;
+
+    if (percentage < 100) {
+
+      requestAnimationFrame(animate);
+
+    } else {
+
+      setTimeout(() => {
+
+        mysteryScreen.classList.add(
+          "christmas-loading-exit"
+        );
+
+        setTimeout(() => {
+
+          mysteryScreen.hidden = true;
+
+          mysteryJourney.hidden = false;
+
+          mysteryJourney.classList.add("journey-enter");
+
+        }, 900);
+
+      }, 1800);
+
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+if (mysteryButton) {
+
+  mysteryButton.addEventListener(
+    "click",
+    runChristmasMystery
+  );
+
+} else {
+
+  console.error("Christmas start button not found.");
+
+}
+
