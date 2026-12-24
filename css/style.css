@@ -2215,22 +2215,18 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100vh;
   height: 100dvh;
 
-  overflow-y: scroll;
+  overflow-y: auto;
   overflow-x: hidden;
 
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  overscroll-behavior-y: contain;
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 215, 160, 0.45) transparent;
+  touch-action: pan-y !important;
+  overscroll-behavior: contain;
 
   box-sizing: border-box;
   z-index: 100;
-}
+} 
 
 /* Main content */
 
@@ -2441,4 +2437,28 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   touch-action: pan-y;
 }
    
-   
+#chapter-world-content,
+#world-extra,
+.chapter-story {
+  position: relative;
+  touch-action: pan-y !important;
+  pointer-events: auto;
+}
+
+#chapter-world-content {
+  height: auto;
+  min-height: max-content;
+  padding-bottom: 80px;
+}
+
+#world-extra {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.chapter-story {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
