@@ -1712,7 +1712,6 @@ renderer.domElement.addEventListener("pointerup", event => {
   raycaster.setFromCamera(pointer, camera);
 
   const objects = planets.map(item => item.planet);
-
   const intersections = raycaster.intersectObjects(objects, true);
 
   if (intersections.length > 0) {
@@ -1732,7 +1731,7 @@ renderer.domElement.addEventListener("pointerup", event => {
       );
     }
   }
-}, true);
+});
 
 // =====================================
 // 10. ANIMATION
@@ -1799,7 +1798,7 @@ function updateTransition(delta) {
   }
 
   // RETURN JOURNEY
-
+  
   else if (transitionState === "returning") {
     setHyperspaceSpeed(2.5);
 
