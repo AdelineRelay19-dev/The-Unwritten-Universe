@@ -2271,6 +2271,27 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   letter-spacing: 5px;
 }
 
+#chapter-world-content {
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+#world-extra {
+  touch-action: pan-y;
+  pointer-events: auto;
+  overflow: visible;
+  padding-bottom: 60px;
+}
+
+.chapter-story {
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+.chapter-story p {
+  touch-action: pan-y;
+}
+   
 /* Chapter heading */
 
 #world-title {
