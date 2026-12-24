@@ -699,6 +699,7 @@ finalAccessScreen.innerHTML = `
 document.body.appendChild(finalAccessScreen);
 
 finalPortal.addEventListener("click", () => {
+  finalPortal.hidden = true;
   finalAccessScreen.classList.add("visible");
 });
 
