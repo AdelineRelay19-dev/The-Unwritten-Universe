@@ -642,6 +642,24 @@ chapterWorld.innerHTML = `
 document.body.appendChild(chapterWorld);
 
 // =====================================
+// SECRET FINAL ACCESS PORTAL
+// =====================================
+
+const finalPortal = document.createElement("button");
+
+finalPortal.id = "final-access-portal";
+finalPortal.type = "button";
+finalPortal.textContent = "✦";
+finalPortal.setAttribute(
+  "aria-label",
+  "Open Final Access"
+);
+
+finalPortal.hidden = true;
+
+document.body.appendChild(finalPortal);
+
+// =====================================
 // CREATE PERMANENT CHAPTER LIGHTS
 // =====================================
 
@@ -1831,6 +1849,11 @@ function updateTransition(delta) {
       setHyperspaceSpeed(1);
 
       chapterWorld.classList.remove("visible");
+
+      // Reveal Final Access after the last planet
+if (selectedChapter && selectedChapter.title === "Little Memories") {
+  finalPortal.hidden = false;
+}
 
       controls.enabled = true;
       controls.update();
