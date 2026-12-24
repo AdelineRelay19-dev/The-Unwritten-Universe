@@ -2479,26 +2479,3 @@ body:has(#chapter-world.visible) #universe {
 body:has(#chapter-world.visible) #universe canvas {
   pointer-events: none !important;
 }
-
-/* =========================================
-   ENABLE CHAPTER STORY SCROLLING
-========================================= */
-
-body:has(#chapter-world.visible) {
-  overflow: hidden;
-}
-
-#chapter-world.visible {
-  overflow-y: scroll !important;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y !important;
-  pointer-events: auto;
-}
-
-#chapter-world.visible * {
-  touch-action: pan-y;
-}
-
-#universe-container {
-  pointer-events: none;
-}
