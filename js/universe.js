@@ -804,15 +804,201 @@ document.getElementById("return-universe").addEventListener(
   returnToUniverse
 );
 
+// =====================================
+// EXPLORE CHAPTER STORIES
+// =====================================
+
+const chapterStories = {
+
+  "The Beginning": `
+    <div class="chapter-story">
+
+      <p class="story-opening">
+        Before you, there was simply me.
+      </p>
+
+      <p>
+        Just an ordinary girl, living her ordinary days,
+        without knowing that someone unexpected would
+        eventually become part of her story.
+      </p>
+
+      <p>
+        I was quite naive back then. I didn't really
+        understand why some people disliked me, and I
+        often found myself overthinking things after
+        school.
+      </p>
+
+      <p>
+        My days were usually filled with responsibilities.
+        Cleaning bedrooms, washing dishes, fixing the
+        living room, folding clothes, and doing laundry.
+        The usual routine.
+      </p>
+
+      <p>
+        Sometimes, I would play sad music while doing
+        all those things. Dramatic? Perhaps. But that
+        was just how I was.
+      </p>
+
+      <div class="story-divider">✦ ✧ ✦</div>
+
+      <h2>The Unexpected Idea</h2>
+
+      <p>
+        One day, while lying on my bed, I started
+        wondering about something.
+      </p>
+
+      <p class="story-highlight">
+        "What if something unexpected happens?"
+      </p>
+
+      <p>
+        My phone was playing a song called "Enough."
+        I was scrolling through TikTok when I came
+        across a video about online friends.
+      </p>
+
+      <p>
+        Somehow, that made me curious. I searched for
+        Litmatch on the Play Store, but instead,
+        I stumbled upon an application called Pop Up.
+      </p>
+
+      <p>
+        Its appearance caught my attention. It looked
+        cute, so I decided to download it.
+      </p>
+
+      <p>
+        There was just one problem: my phone storage
+        was almost full.
+      </p>
+
+      <p>
+        The download percentage moved so slowly.
+        Ten percent. Twelve percent. And then...
+        nothing seemed to happen.
+      </p>
+
+      <p>
+        I eventually fell asleep while waiting.
+        The next morning, I remembered the application
+        and finally opened it close to evening.
+      </p>
+
+      <div class="story-divider">✦ ✧ ✦</div>
+
+      <h2>One Last Try</h2>
+
+      <p>
+        I signed in, chose my little avatar, and
+        explored the available games.
+      </p>
+
+      <p>
+        Then I noticed an option called
+        <span class="story-highlight">"Find Your Match."</span>
+      </p>
+
+      <p>
+        I tried it.
+      </p>
+
+      <p>
+        The first few conversations were rather boring.
+        Some were awkward, and some ended in silence.
+        It felt like I was the only one trying to keep
+        the conversation alive.
+      </p>
+
+      <p>
+        I was almost ready to give up. Maybe this
+        application wasn't for me after all.
+      </p>
+
+      <p>
+        But I decided to give it one last try.
+      </p>
+
+      <p>
+        And then, there was you.
+      </p>
+
+      <div class="story-divider">✦ ✧ ✦</div>
+
+      <h2>The First Encounter</h2>
+
+      <p>
+        What I remember most is that we both had
+        those box-shaped avatars. No actual profile
+        pictures, just our little characters.
+      </p>
+
+      <p>
+        Somehow, our humor matched. The conversation
+        kept moving from one topic to another.
+        We laughed, shared random thoughts, and
+        continued talking without noticing how much
+        time had passed.
+      </p>
+
+      <p>
+        There wasn't a moment when I had to force
+        the conversation. It simply flowed.
+      </p>
+
+      <p>
+        If I had to describe my first impression
+        of you in just one word, it would be:
+      </p>
+
+      <h2 class="story-final-word">
+        Ineffable.
+      </h2>
+
+      <p>
+        Something that was difficult to explain
+        or put into words.
+      </p>
+
+      <div class="story-divider">✦ ✧ ✦</div>
+
+      <p class="story-ending">
+        Funny how I almost gave up on the very thing
+        that led me to you.
+      </p>
+
+      <p class="story-chapter-end">
+        END OF CHAPTER 01
+      </p>
+
+    </div>
+  `
+
+};
+
 document.getElementById("world-explore").addEventListener("click", () => {
+
   if (!selectedChapter) return;
 
   const extra = document.getElementById("world-extra");
 
-  extra.textContent =
-    "This memory is waiting to be written. Its full story will be revealed soon.";
+  const story = chapterStories[selectedChapter.title];
+
+  if (!story) {
+    extra.innerHTML = `
+      <p>This chapter is still being written...</p>
+    `;
+  } else {
+    extra.innerHTML = story;
+  }
 
   extra.style.display = "block";
+
 });
 
 // =====================================
