@@ -1424,6 +1424,218 @@ chapterStories["The First Encounter"] = `
   </div>
 `;
 
+chapterStories["Little Memories"] = `
+  <div class="chapter-story">
+
+    <p class="story-opening">
+      A little archive of facts, habits,
+      questionable decisions, and details
+      that someone should probably remember.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>01. The Subject: WENZY</h2>
+
+    <p>
+      Before we proceed, let's establish
+      some important information about
+      the person behind this entire archive.
+    </p>
+
+    <p>
+      <span class="story-highlight">Name:</span> Wenzy
+      <br>
+      <span class="story-highlight">Origin:</span> Pop Up
+      <br>
+      <span class="story-highlight">Birthday:</span> September 16
+      <br>
+      <span class="story-highlight">Zodiac:</span> Virgo
+      <br>
+      <span class="story-highlight">Status:</span> Online... mostly
+    </p>
+
+    <p>
+      A relatively ordinary person, except
+      for the unreasonable amount of nonsense
+      stored in one very questionable brain.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>02. A Few Important Preferences</h2>
+
+    <p>
+      Now, these are the little details
+      that may seem unimportant until
+      someone suddenly asks about them.
+    </p>
+
+    <p>
+      Favorite drink? Milk.
+      Apparently, it was supposed to make
+      everything better. Whether it still
+      works is another investigation.
+    </p>
+
+    <p>
+      Favorite colors? Pink and Red.
+      Because choosing just one would
+      apparently be too easy.
+    </p>
+
+    <p>
+      Favorite artist? Taylor Swift.
+      And the song that deserves its own
+      little corner in this archive?
+      <span class="story-highlight">
+        You Belong With Me.
+      </span>
+    </p>
+
+    <p>
+      Also, never underestimate the importance
+      of food. It is a rather serious subject
+      in this household.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>03. Known Enemies and Other Threats</h2>
+
+    <p>
+      Every person has their struggles.
+      Some fight difficult situations.
+      Others fight their own responsibilities.
+    </p>
+
+    <p>
+      Wenzy, however, has a very specific
+      list of enemies.
+    </p>
+
+    <p>
+      <span class="story-highlight">
+        PRIMARY ENEMY: STAIRS
+      </span>
+      <br>
+      <span class="story-highlight">
+        SECONDARY ENEMY: YOU, APPARENTLY
+      </span>
+      <br>
+      <span class="story-highlight">
+        THREAT LEVEL: CRAZY
+      </span>
+    </p>
+
+    <p>
+      There is also a missing cat named
+      BLUENNY, an unreasonable amount of
+      TikTok activity, and a memory system
+      that occasionally behaves like a goldfish.
+    </p>
+
+    <p>
+      Speaking of TikTok, the streak once
+      reached 140 days.
+      One hundred and forty days.
+      That's not just consistency anymore.
+      That's a contractual obligation.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>04. Things Worth Keeping</h2>
+
+    <p>
+      But jokes aside, there's something
+      about collecting little details
+      that makes an ordinary friendship
+      feel a little more special.
+    </p>
+
+    <p>
+      It's remembering the random things
+      someone likes, the stories they repeat,
+      the songs they mention, and the jokes
+      that would make absolutely no sense
+      to anyone else.
+    </p>
+
+    <p>
+      It's knowing that a simple message
+      can turn into a long conversation,
+      that a random video can become
+      an inside joke, and that even the
+      most ridiculous moments can become
+      memories worth keeping.
+    </p>
+
+    <p>
+      I don't expect anyone to remember
+      every single detail. Human memory
+      is already unreliable enough.
+      Mine included.
+    </p>
+
+    <p>
+      But I think it's nice when someone
+      remembers the little things.
+      Not because they're required to,
+      but because they actually paid attention.
+    </p>
+
+    <p class="story-ending">
+      And if you've made it this far,
+      congratulations. You've survived
+      four planets, several questionable
+      stories, and an unreasonable amount
+      of Wenzy-related information.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>05. One Last Thing...</h2>
+
+    <p>
+      This little universe was made from
+      memories, random conversations,
+      unexpected moments, and details
+      I didn't want to leave behind.
+    </p>
+
+    <p>
+      Some are funny. Some are embarrassing.
+      Some are surprisingly meaningful.
+      But all of them found their way here
+      for a reason.
+    </p>
+
+    <p>
+      So before you leave this final planet,
+      I have one last thing to find out.
+    </p>
+
+    <p class="story-highlight">
+      Have you actually been paying attention
+      to the little things?
+    </p>
+
+    <p class="story-final-word">
+      Remember?
+    </p>
+
+    <p class="story-ending">
+      Your journey isn't quite over yet.
+    </p>
+
+    <p class="story-chapter-end">
+      END OF THE FOURTH PLANET · 04
+    </p>
+
+  </div>
+`;
+
 document.getElementById("world-explore").addEventListener("click", () => {
 
   if (!selectedChapter) return;
