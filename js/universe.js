@@ -703,6 +703,51 @@ finalPortal.addEventListener("click", () => {
 });
 
 // =====================================
+// FINAL ACCESS CODE
+// =====================================
+
+let enteredCode = "";
+
+const codeDisplay = document.getElementById("code-display");
+const accessFeedback = document.getElementById("access-feedback");
+
+function updateCodeDisplay() {
+  codeDisplay.textContent =
+    enteredCode.padEnd(4, "_").split("").join(" ");
+}
+
+document.querySelectorAll(".key-button").forEach(button => {
+  button.addEventListener("click", () => {
+
+    const number = button.dataset.number;
+    const action = button.dataset.action;
+
+    if (action === "clear") {
+      enteredCode = "";
+    } 
+    else if (action === "delete") {
+      enteredCode = enteredCode.slice(0, -1);
+    } 
+    else if (number !== undefined && enteredCode.length < 4) {
+      enteredCode += number;
+    }
+
+    updateCodeDisplay();
+    accessFeedback.textContent = "";
+
+    if (enteredCode.length === 4) {
+      if (enteredCode === "6037") {
+        accessFeedback.textContent = "ACCESS GRANTED ✦";
+      } else {
+        accessFeedback.textContent = "INCORRECT CODE. TRY AGAIN.";
+        enteredCode = "";
+        updateCodeDisplay();
+      }
+    }
+  });
+});
+
+// =====================================
 // CREATE PERMANENT CHAPTER LIGHTS
 // =====================================
 
