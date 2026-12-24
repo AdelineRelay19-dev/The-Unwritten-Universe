@@ -1223,6 +1223,207 @@ chapterStories["Unexpected Moments"] = `
   </div>
 `;
 
+chapterStories["The First Encounter"] = `
+  <div class="chapter-story">
+
+    <p class="story-opening">
+      Every person has something unexpected about them.
+      And apparently, Christian came with several
+      undisclosed features.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>01. An Unexpected Character Feature</h2>
+
+    <p>
+      At first, I thought Christian was just
+      a normal guy who happened to not have
+      a girlfriend at that age.
+    </p>
+
+    <p>
+      Nothing unusual about that.
+      People have different priorities,
+      different experiences, and different
+      timelines. Nobody owes anyone a
+      relationship just because the world
+      seems obsessed with asking about one.
+    </p>
+
+    <p>
+      But as time passed, I discovered something
+      rather unexpected about him.
+    </p>
+
+    <p>
+      Apparently, he had the ability to be gay.
+    </p>
+
+    <p class="story-highlight">
+      Yes. That was one of the plot twists.
+    </p>
+
+    <p>
+      I wasn't exactly expecting that feature
+      to be included in the character package.
+      Nobody sent me the updated specifications.
+    </p>
+
+    <p>
+      But honestly, people are people.
+      It's their life, their identity,
+      and their own story to understand.
+      I'm not here to decide that for anyone.
+    </p>
+
+    <p class="story-ending">
+      Anyway, Christian's character development
+      clearly came with downloadable surprises.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>02. The Daily Crime of Missing a Streak</h2>
+
+    <p>
+      Now, one thing about us:
+      we talked almost every day.
+    </p>
+
+    <p>
+      Not necessarily because we had something
+      important to discuss. Sometimes there
+      was absolutely nothing going on.
+      But the TikTok streak had to survive.
+    </p>
+
+    <p>
+      Because apparently, letting that little
+      flame disappear is a crime punishable
+      by the internet itself.
+    </p>
+
+    <p>
+      We were basically keeping a fire alive
+      through daily messages.
+      Not firefighters, just two people
+      with questionable priorities.
+    </p>
+
+    <p>
+      And somewhere between the random topics,
+      endless conversations, and daily streak
+      maintenance, I started noticing more
+      things about him.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>03. The Boy Who Doesn't Judge</h2>
+
+    <p>
+      One thing I genuinely didn't expect
+      was how little Christian seemed to judge.
+    </p>
+
+    <p>
+      You could tell him something, share
+      a thought, or bring up something
+      completely random, and he wouldn't
+      immediately make you feel like you
+      had to defend yourself.
+    </p>
+
+    <p>
+      He had this attitude that made everything
+      feel less complicated.
+      Almost like, whatever happens, happens.
+      We'll deal with it when we get there.
+    </p>
+
+    <p>
+      Sometimes, he seemed so unbothered
+      that I wondered if he had ever received
+      the instruction manual for worrying.
+    </p>
+
+    <p>
+      He was the kind of person who could
+      make you think:
+      <span class="story-highlight">
+        "Does this guy even care?"
+      </span>
+    </p>
+
+    <p>
+      But I know better than to assume
+      that he doesn't care about anything.
+      Maybe there's more going on beneath
+      that carefree attitude.
+      Maybe he simply doesn't show it
+      or isn't used to admitting it.
+    </p>
+
+    <p>
+      And that's something I learned
+      to appreciate about him.
+    </p>
+
+    <p class="story-ending">
+      He didn't make every little thing
+      feel like a problem.
+      Sometimes, that was enough.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>04. A Rather Lucky Discovery</h2>
+
+    <p>
+      Looking back, I didn't exactly know
+      what kind of person I was going to meet
+      when I first opened that app.
+    </p>
+
+    <p>
+      I certainly didn't expect someone
+      with that much chaos, that many
+      unexpected character features,
+      and such an impressive ability
+      to act unbothered.
+    </p>
+
+    <p>
+      But somewhere along the way,
+      I found someone I could talk to,
+      laugh with, and be completely ridiculous
+      around without having to pretend
+      to be someone else.
+    </p>
+
+    <p>
+      And if there's one conclusion
+      I can make from all this...
+    </p>
+
+    <p class="story-final-word">
+      I'm a lucky bastard.
+    </p>
+
+    <p class="story-ending">
+      Don't let that get to your head, though.
+      This investigation is not an official
+      certificate of superiority.
+    </p>
+
+    <p class="story-chapter-end">
+      CASE FILE CLOSED · 03
+    </p>
+
+  </div>
+`;
+
 document.getElementById("world-explore").addEventListener("click", () => {
 
   if (!selectedChapter) return;
