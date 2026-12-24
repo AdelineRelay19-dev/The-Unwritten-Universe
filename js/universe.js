@@ -756,13 +756,25 @@ document.querySelectorAll(".key-button").forEach(button => {
     accessFeedback.textContent = "";
 
     if (enteredCode.length === 4) {
-      if (enteredCode === "6037") {
-        accessFeedback.textContent = "ACCESS GRANTED ✦";
-      } else {
-        accessFeedback.textContent = "INCORRECT CODE. TRY AGAIN.";
-        enteredCode = "";
-        updateCodeDisplay();
-      }
+
+  if (enteredCode === "6037") {
+
+    accessFeedback.textContent = "ACCESS GRANTED ✦";
+
+    document.querySelector(".access-keypad").style.display = "none";
+    document.querySelector(".access-code-display").style.display = "none";
+
+    document.getElementById("voice-message").hidden = false;
+
+  } else {
+
+    accessFeedback.textContent = "INCORRECT CODE. TRY AGAIN.";
+
+    enteredCode = "";
+    updateCodeDisplay();
+
+  }
+
     }
   });
 });
