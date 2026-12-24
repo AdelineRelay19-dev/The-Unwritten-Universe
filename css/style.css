@@ -2438,6 +2438,12 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
 /* Mobile adjustments */
 
 @media (max-width: 600px) {
+   
+   .world-label {
+    margin-top: 22px;
+    margin-bottom: 12px;
+     }
+   
   #chapter-world-content {
     width: 90%;
     margin-top: 95px;
