@@ -2510,3 +2510,65 @@ body:has(#chapter-world.visible) #universe {
 body:has(#chapter-world.visible) #universe canvas {
   pointer-events: none !important;
 }
+
+/* =========================================
+   SECRET FINAL ACCESS PORTAL
+========================================= */
+
+#final-access-portal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 90px;
+  height: 90px;
+
+  border: 2px solid rgba(220, 180, 255, 0.9);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(190, 130, 255, 0.65) 25%,
+      rgba(80, 35, 130, 0.8) 65%,
+      rgba(15, 8, 35, 0.95) 100%
+    );
+
+  color: white;
+  font-size: 36px;
+
+  box-shadow:
+    0 0 15px #d9b5ff,
+    0 0 35px #a66cff,
+    0 0 65px rgba(166, 108, 255, 0.65);
+
+  animation: portalPulse 2s ease-in-out infinite;
+
+  z-index: 100;
+  cursor: pointer;
+}
+
+#final-access-portal[hidden] {
+  display: none;
+}
+
+@keyframes portalPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 15px #d9b5ff,
+      0 0 35px #a66cff,
+      0 0 65px rgba(166, 108, 255, 0.65);
+    scale: 1;
+  }
+
+  50% {
+    box-shadow:
+      0 0 25px #ffffff,
+      0 0 55px #c99aff,
+      0 0 85px rgba(166, 108, 255, 0.9);
+    scale: 1.12;
+  }
+}
