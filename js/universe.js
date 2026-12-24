@@ -981,6 +981,248 @@ const chapterStories = {
 
 };
 
+chapterStories["Unexpected Moments"] = `
+  <div class="chapter-story">
+
+    <p class="story-opening">
+      Not every unexpected moment is magical.
+      Some are confusing, embarrassing, or almost
+      enough to make someone lose their mind.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>01. The Day I Almost Cried</h2>
+
+    <p>
+      There was one time when Christian's older
+      brother had his phone while Christian was
+      doing the laundry. Apparently, his brother
+      had asked him to do it, and Christian was
+      simply minding his own business.
+    </p>
+
+    <p>
+      Meanwhile, I was messaging Christian,
+      completely unaware that someone else was
+      using his phone.
+    </p>
+
+    <p>
+      Then came a rather unexpected question:
+      <span class="story-highlight">
+        "Close ba kayo ni Christian?"
+      </span>
+    </p>
+
+    <p>
+      At first, I didn't think much of it.
+      But the conversation slowly turned into
+      something alarming. The person behind the
+      phone started making it sound as though
+      something terrible had happened to him.
+    </p>
+
+    <p>
+      And I believed it.
+    </p>
+
+    <p>
+      I was genuinely worried. I almost cried.
+      It was strange because I usually tried
+      to handle things on my own, but the thought
+      that something might have happened to him
+      caught me completely off guard.
+    </p>
+
+    <p>
+      Meanwhile, the actual Christian?
+      He was just doing laundry.
+    </p>
+
+    <p>
+      Yes. Laundry.
+      While I was practically experiencing
+      an emotional emergency, he was probably
+      dealing with clothes and detergent.
+    </p>
+
+    <p class="story-ending">
+      I don't think I've ever been so relieved
+      and so annoyed at the same time.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>02. The Unfortunate Barney Recording</h2>
+
+    <p>
+      Then there was Jam, Christian's cousin.
+      Somehow, the three of us ended up in a
+      group chat where conversations could go
+      from normal to ridiculous in seconds.
+    </p>
+
+    <p>
+      One time, Jam teased Christian about not
+      having a girlfriend. His response was
+      something along the lines of:
+      <span class="story-highlight">
+        "What would I even do with a girl?"
+      </span>
+    </p>
+
+    <p>
+      Naturally, everyone laughed.
+    </p>
+
+    <p>
+      Then came the challenge. They asked me
+      to sing, and somehow, I agreed.
+    </p>
+
+    <p>
+      I recorded myself singing the Barney song
+      with background music, almost like a
+      little karaoke performance.
+    </p>
+
+    <p>
+      There was just one problem.
+      My voice wasn't exactly in its best condition.
+      I had been shouting earlier and had a cold,
+      so my voice sounded rather hoarse.
+    </p>
+
+    <p>
+      I didn't pay much attention to their
+      reactions. I appreciated the compliments,
+      but I thought that was the end of it.
+    </p>
+
+    <p>
+      Until Christian decided to preserve
+      my performance.
+    </p>
+
+    <p>
+      He recorded my voice using one of his
+      little cassette recorder devices.
+      An actual recording. Like I was some
+      kind of official radio broadcast.
+    </p>
+
+    <p>
+      I was embarrassed. Genuinely annoyed.
+      I agreed to sing.
+      I did NOT agree to become a permanent
+      radio broadcast.
+    </p>
+
+    <p class="story-ending">
+      And somehow, that recording still exists.
+      Apparently, some things are harder to erase
+      than expected.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <h2>03. A Gift Made of Code</h2>
+
+    <p>
+      But not every unexpected moment came
+      with a prank or an embarrassing recording.
+      Some arrived as something genuinely
+      thoughtful.
+    </p>
+
+    <p>
+      For my sixteenth birthday, Christian
+      made me something I never expected:
+      a little digital archive.
+    </p>
+
+    <p>
+      It wasn't just a random birthday greeting.
+      He turned our friendship into a collection
+      of details, inside jokes, ridiculous
+      incidents, and memories.
+    </p>
+
+    <p>
+      There were things about me, things about
+      him, and all those little pieces of our
+      conversations that somehow became part
+      of the archive.
+    </p>
+
+    <p>
+      The TikTok streak. The stairs.
+      The missing cat named Blueny.
+      The MLBB incidents. The Barney song.
+      Even the questionable decisions.
+    </p>
+
+    <p>
+      It was funny, personal, and surprisingly
+      meaningful.
+    </p>
+
+    <p>
+      What made it even more special was that
+      he didn't have experience with coding,
+      yet he still tried to make something
+      of his own.
+    </p>
+
+    <p>
+      I was genuinely surprised.
+      And proud of him, too.
+    </p>
+
+    <p>
+      I didn't expect a birthday gift to become
+      something that would inspire me months later.
+    </p>
+
+    <p>
+      Because now, here I am, creating my own
+      little digital world for him.
+    </p>
+
+    <p>
+      His gift was an archive.
+      Mine became a universe.
+    </p>
+
+    <p class="story-highlight">
+      He once turned our collection of memories
+      into an archive. Now, I'm turning mine
+      into a universe.
+    </p>
+
+    <div class="story-divider">✦ ✦ ✦</div>
+
+    <p class="story-ending">
+      Maybe that's what makes these moments
+      unexpected.
+      You never really know which ordinary
+      conversation, silly prank, or little
+      act of kindness will become something
+      worth keeping.
+    </p>
+
+    <p class="story-final-word">
+      Unexpected.
+    </p>
+
+    <p class="story-chapter-end">
+      END OF MEMORY COLLECTION · 02
+    </p>
+
+  </div>
+`;
+
 document.getElementById("world-explore").addEventListener("click", () => {
 
   if (!selectedChapter) return;
