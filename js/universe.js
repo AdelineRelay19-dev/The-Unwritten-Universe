@@ -1640,31 +1640,28 @@ chapterStories["Little Memories"] = `
   </div>
 `;
 
-
 document.getElementById("world-explore").addEventListener("click", () => {
 
   if (!selectedChapter) return;
 
   const extra = document.getElementById("world-extra");
+  const scrollArea = document.getElementById("story-scroll-area");
+  const storyContent = document.getElementById("story-scroll-content");
+
   const story = chapterStories[selectedChapter.title];
 
   if (!story) {
-    extra.innerHTML = `
+    storyContent.innerHTML = `
       <p>This chapter is still being written...</p>
     `;
   } else {
-    extra.innerHTML = story;
+    storyContent.innerHTML = story;
   }
 
   extra.style.display = "block";
 
-  // Reset the chapter screen to the top
-  chapterWorld.scrollTop = 0;
-
-  // Allow the story to expand before checking its height
-  requestAnimationFrame(() => {
-    chapterWorld.scrollTop = 0;
-  });
+  // Always begin reading from the top
+  scrollArea.scrollTop = 0;
 
 });
 
