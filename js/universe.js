@@ -660,6 +660,49 @@ finalPortal.hidden = true;
 document.body.appendChild(finalPortal);
 
 // =====================================
+// FINAL ACCESS SCREEN
+// =====================================
+
+const finalAccessScreen = document.createElement("div");
+finalAccessScreen.id = "final-access-screen";
+
+finalAccessScreen.innerHTML = `
+  <div class="access-content">
+
+    <div class="access-label">THE FINAL GATE</div>
+
+    <h1>Final Access</h1>
+
+    <p>
+      Every journey leads to one last secret.
+    </p>
+
+    <div class="access-code-display">
+      <span id="code-display">_ _ _ _</span>
+    </div>
+
+    <div class="access-keypad">
+      ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(number =>
+        `<button class="key-button" data-number="${number}">${number}</button>`
+      ).join("")}
+
+      <button class="key-button clear-button" data-action="clear">C</button>
+      <button class="key-button" data-number="0">0</button>
+      <button class="key-button" data-action="delete">⌫</button>
+    </div>
+
+    <p id="access-feedback"></p>
+
+  </div>
+`;
+
+document.body.appendChild(finalAccessScreen);
+
+finalPortal.addEventListener("click", () => {
+  finalAccessScreen.classList.add("visible");
+});
+
+// =====================================
 // CREATE PERMANENT CHAPTER LIGHTS
 // =====================================
 
