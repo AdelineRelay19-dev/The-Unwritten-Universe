@@ -2572,3 +2572,26 @@ body:has(#chapter-world.visible) #universe canvas {
     scale: 1.12;
   }
 }
+
+/* FINAL ACCESS SCREEN */
+
+#final-access-screen {
+  display: none;
+}
+
+#final-access-screen.visible {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+/* FINAL ACCESS PORTAL */
+
+#final-access-portal {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
