@@ -2309,40 +2309,59 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   letter-spacing: 1px;
 }
 
-/* STORY CONTAINER */
+/* =========================================
+   DEDICATED STORY SCROLL AREA
+========================================= */
 
 #world-extra {
   display: none;
-  position: relative;
   width: 100%;
-  height: auto;
-  max-height: none;
-
-  box-sizing: border-box;
   margin-top: 28px;
-  padding-bottom: 60px;
-
-  overflow: visible;
+  box-sizing: border-box;
   text-align: left;
-  pointer-events: auto;
-  touch-action: pan-y;
 }
 
-/* STORY TYPOGRAPHY */
+#story-scroll-area {
+  width: 100%;
+  max-height: 55vh;
+  max-height: 55dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+
+  padding: 20px 16px 35px;
+  box-sizing: border-box;
+
+  background: rgba(18, 13, 35, 0.78);
+  border: 1px solid rgba(255, 220, 180, 0.2);
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 25px rgba(255, 190, 150, 0.08),
+    inset 0 0 25px rgba(255, 255, 255, 0.025);
+}
+
+#story-scroll-content {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
 
 .chapter-story {
   position: relative;
   height: auto;
   max-height: none;
+  overflow: visible;
 
   color: #eee5f5;
   font-size: 14px;
   line-height: 1.95;
   letter-spacing: 0.15px;
-
-  overflow: visible;
-  pointer-events: auto;
-  touch-action: pan-y;
 }
 
 .chapter-story p {
