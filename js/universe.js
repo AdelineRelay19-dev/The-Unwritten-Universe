@@ -704,9 +704,9 @@ finalAccessScreen.innerHTML = `
   </p>
 
   <audio id="christmas-voice" controls preload="metadata">
-    <source src="./Audio/Recording_001.m4a" type="audio/mp4">
-    Your browser does not support audio playback.
-  </audio>
+  <source src="./Audio/Voice%20001.m4a" type="audio/mp4">
+  Your browser does not support audio playback.
+</audio>
 
   <p id="voice-status">Press play when you're ready.</p>
 
