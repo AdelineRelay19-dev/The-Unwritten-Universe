@@ -2651,3 +2651,25 @@ body:has(#chapter-world.visible) #universe canvas {
     0 0 30px rgba(166, 108, 255, 0.18),
     inset 0 0 25px rgba(255, 255, 255, 0.03);
 }
+
+#voice-message {
+  width: 100%;
+  margin-top: 25px;
+  text-align: center;
+}
+
+#voice-message h2 {
+  margin: 18px 0;
+  color: #e8d4ff;
+  font-size: 21px;
+}
+
+#christmas-voice {
+  width: 100%;
+  margin: 20px 0;
+}
+
+#voice-status {
+  color: #d8c4f5;
+  font-size: 13px;
+}
