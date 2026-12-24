@@ -630,7 +630,11 @@ chapterWorld.innerHTML = `
       Explore this memory
     </button>
 
-    <div id="world-extra" style="display:none;"></div>
+    <div id="world-extra" style="display:none;">
+      <div id="story-scroll-area">
+        <div id="story-scroll-content"></div>
+      </div>
+    </div>
 
   </div>
 `;
