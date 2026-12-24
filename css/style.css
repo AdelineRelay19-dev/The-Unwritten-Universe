@@ -2206,4 +2206,195 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
 #universe-container.universe-visible {
   display: block;
 }
+
+/* =========================================
+   CHAPTER WORLD - CHRISTMAS STORYBOOK
+========================================= */
+
+#chapter-world {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 215, 160, 0.45) transparent;
+}
+
+/* Main content */
+
+#chapter-world-content {
+  width: min(88%, 680px);
+  box-sizing: border-box;
+  margin: 100px auto 55px;
+  padding: 28px 22px 35px;
+  text-align: center;
+
+  background: rgba(18, 13, 35, 0.78);
+  border: 1px solid rgba(255, 220, 180, 0.2);
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 25px rgba(255, 190, 150, 0.08),
+    inset 0 0 25px rgba(255, 255, 255, 0.025);
+}
+
+/* Christmas decoration */
+
+#chapter-world-content::before {
+  content: "✦  🎄  ✦";
+  display: block;
+  margin-bottom: 18px;
+  color: #f5d6a2;
+  font-size: 19px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 12px rgba(255, 210, 150, 0.6);
+}
+
+#chapter-world-content::after {
+  content: "MERRY CHRISTMAS";
+  display: block;
+  margin-top: 30px;
+  color: rgba(255, 220, 180, 0.65);
+  font-size: 9px;
+  letter-spacing: 5px;
+}
+
+/* Chapter heading */
+
+#world-title {
+  color: #f7e7ff;
+  font-size: clamp(25px, 7vw, 36px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+#world-description {
+  color: #c9bfd8;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+/* Explore button */
+
+#world-explore {
+  border: 1px solid rgba(255, 220, 180, 0.5);
+  border-radius: 30px;
+  padding: 12px 22px;
+  color: #fff1d8;
+  background: rgba(155, 105, 150, 0.22);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Story container */
+
+#world-extra {
+  display: none;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 28px;
+  overflow: visible;
+  text-align: left;
+}
+
+/* Story typography */
+
+.chapter-story {
+  color: #eee5f5;
+  font-size: 14px;
+  line-height: 1.95;
+  letter-spacing: 0.15px;
+}
+
+.chapter-story p {
+  margin: 0 0 20px;
+}
+
+.chapter-story h2 {
+  color: #f5d6a2;
+  font-size: 19px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 30px 0 18px;
+}
+
+.story-opening {
+  color: #f8d9ec;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 25px !important;
+}
+
+.story-highlight {
+  color: #ffd9a6;
+  font-weight: 600;
+}
+
+.story-divider {
+  text-align: center;
+  color: #eac58f;
+  letter-spacing: 7px;
+  margin: 28px 0;
+  opacity: 0.8;
+}
+
+.story-final-word {
+  color: #f4c9ff !important;
+  font-size: 30px !important;
+  font-style: italic;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px rgba(225, 170, 255, 0.5);
+  margin: 22px 0 !important;
+}
+
+.story-ending {
+  color: #f7d8ec;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+  margin-top: 30px !important;
+}
+
+.story-chapter-end {
+  color: #e8c99c;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 35px !important;
+}
+
+/* Return button */
+
+#return-universe {
+  z-index: 20;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  #chapter-world-content {
+    width: 90%;
+    margin-top: 95px;
+    padding: 24px 19px 28px;
+  }
+
+  .chapter-story {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .chapter-story h2 {
+    font-size: 17px;
+  }
+
+  .chapter-story p {
+    margin-bottom: 18px;
+  }
+}
+
    
