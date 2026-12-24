@@ -1636,12 +1636,12 @@ chapterStories["Little Memories"] = `
   </div>
 `;
 
+
 document.getElementById("world-explore").addEventListener("click", () => {
 
   if (!selectedChapter) return;
 
   const extra = document.getElementById("world-extra");
-
   const story = chapterStories[selectedChapter.title];
 
   if (!story) {
@@ -1653,6 +1653,14 @@ document.getElementById("world-explore").addEventListener("click", () => {
   }
 
   extra.style.display = "block";
+
+  // Reset the chapter screen to the top
+  chapterWorld.scrollTop = 0;
+
+  // Allow the story to expand before checking its height
+  requestAnimationFrame(() => {
+    chapterWorld.scrollTop = 0;
+  });
 
 });
 
