@@ -2223,54 +2223,65 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   overflow-y: auto;
 
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-y !important;
+  touch-action: pan-y;
   overscroll-behavior-y: contain;
 
   box-sizing: border-box;
   z-index: 1000;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 215, 160, 0.45) transparent;
 }
 
 #chapter-world.visible {
   display: block;
 }
 
+/* MAIN STORY CARD */
+
 #chapter-world-content {
   position: relative;
   width: min(88%, 680px);
   height: auto;
   min-height: min-content;
+
   margin: 100px auto 55px;
   padding: 28px 22px 60px;
+
   box-sizing: border-box;
+  text-align: center;
 
-  touch-action: pan-y !important;
+  background: rgba(18, 13, 35, 0.88);
+  border: 1px solid rgba(255, 220, 180, 0.2);
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 25px rgba(255, 190, 150, 0.08),
+    inset 0 0 25px rgba(255, 255, 255, 0.025);
+
   pointer-events: auto;
+  touch-action: pan-y;
 }
 
-#world-extra {
-  display: none;
-  position: relative;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  padding-bottom: 60px;
-
-  touch-action: pan-y !important;
-  pointer-events: auto;
+#chapter-world-content::before {
+  content: "✦  🎄  ✦";
+  display: block;
+  margin-bottom: 18px;
+  color: #f5d6a2;
+  font-size: 19px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 12px rgba(255, 210, 150, 0.6);
 }
 
-.chapter-story {
-  position: relative;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-
-  touch-action: pan-y !important;
-  pointer-events: auto;
+#chapter-world-content::after {
+  content: "MERRY CHRISTMAS";
+  display: block;
+  margin-top: 30px;
+  color: rgba(255, 220, 180, 0.65);
+  font-size: 9px;
+  letter-spacing: 5px;
 }
-   
-/* Chapter heading */
+
+/* CHAPTER HEADING */
 
 #world-title {
   color: #f7e7ff;
@@ -2286,7 +2297,7 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   margin-bottom: 24px;
 }
 
-/* Explore button */
+/* EXPLORE BUTTON */
 
 #world-explore {
   border: 1px solid rgba(255, 220, 180, 0.5);
@@ -2298,24 +2309,40 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   letter-spacing: 1px;
 }
 
-/* Story container */
+/* STORY CONTAINER */
 
 #world-extra {
   display: none;
+  position: relative;
   width: 100%;
+  height: auto;
+  max-height: none;
+
   box-sizing: border-box;
   margin-top: 28px;
+  padding-bottom: 60px;
+
   overflow: visible;
   text-align: left;
+  pointer-events: auto;
+  touch-action: pan-y;
 }
 
-/* Story typography */
+/* STORY TYPOGRAPHY */
 
 .chapter-story {
+  position: relative;
+  height: auto;
+  max-height: none;
+
   color: #eee5f5;
   font-size: 14px;
   line-height: 1.95;
   letter-spacing: 0.15px;
+
+  overflow: visible;
+  pointer-events: auto;
+  touch-action: pan-y;
 }
 
 .chapter-story p {
