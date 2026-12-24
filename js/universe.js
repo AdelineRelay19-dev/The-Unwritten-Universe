@@ -127,9 +127,9 @@ const stars = new THREE.Points(
 
 scene.add(stars);
 
-// =====================================
-// 6. CHAPTER PLANETS
-// =====================================
+ // =====================================
+ // 6. CHAPTER PLANETS
+ // =====================================
 
 const chapters = [
   {
@@ -138,7 +138,8 @@ const chapters = [
     color: "#c69bff",
     distance: 4,
     size: 0.48,
-    speed: 0.35
+    speed: 0.35,
+    secretNumber: "6"
   },
   {
     title: "Unexpected Moments",
@@ -146,7 +147,8 @@ const chapters = [
     color: "#ff9fce",
     distance: 6,
     size: 0.65,
-    speed: 0.22
+    speed: 0.22,
+    secretNumber: "0"
   },
   {
     title: "The First Encounter",
@@ -154,7 +156,8 @@ const chapters = [
     color: "#8edbff",
     distance: 8,
     size: 0.58,
-    speed: 0.16
+    speed: 0.16,
+    secretNumber: "3"
   },
   {
     title: "Little Memories",
@@ -162,7 +165,8 @@ const chapters = [
     color: "#ffd58a",
     distance: 10,
     size: 0.72,
-    speed: 0.12
+    speed: 0.12,
+    secretNumber: "7"
   }
 ];
 
@@ -610,7 +614,12 @@ chapterWorld.innerHTML = `
     ← Return to Universe
   </button>
 
+  <div id="world-number">
+    <span id="world-number-value">6</span>
+  </div>
+
   <div id="chapter-world-content">
+
     <div class="world-label">A NEW WORLD AWAITS</div>
 
     <h1 id="world-title"></h1>
@@ -621,7 +630,8 @@ chapterWorld.innerHTML = `
       Explore this memory
     </button>
 
-    <p id="world-extra" style="display:none;"></p>
+    <div id="world-extra" style="display:none;"></div>
+
   </div>
 `;
 
@@ -731,6 +741,9 @@ function showChapterWorld(chapter) {
     chapter.description;
 
   document.getElementById("world-extra").style.display = "none";
+
+  document.getElementById("world-number-value").textContent =
+    chapter.secretNumber;
 
   chapterWorld.style.setProperty(
     "--chapter-color",
