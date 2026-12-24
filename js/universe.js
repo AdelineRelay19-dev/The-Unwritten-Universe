@@ -693,6 +693,25 @@ finalAccessScreen.innerHTML = `
 
     <p id="access-feedback"></p>
 
+<div id="voice-message" hidden>
+
+  <div class="access-label">A MESSAGE FOR YOU</div>
+
+  <h2>A Little Something I Wanted You to Hear</h2>
+
+  <p>
+    Take your time. This message is meant for you.
+  </p>
+
+  <audio id="christmas-voice" controls preload="metadata">
+    <source src="./Audio/Recording_001.m4a" type="audio/mp4">
+    Your browser does not support audio playback.
+  </audio>
+
+  <p id="voice-status">Press play when you're ready.</p>
+
+</div>
+
   </div>
 `;
 
