@@ -2425,7 +2425,14 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
 /* Return button */
 
 #return-universe {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  left: auto;
   z-index: 20;
+
+  font-size: 13px;
+  padding: 10px 14px;
 }
 
 /* Mobile adjustments */
