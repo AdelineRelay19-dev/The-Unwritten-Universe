@@ -2444,3 +2444,11 @@ draggablePanel.addEventListener("pointercancel", stopPanelDragging);
   max-height: none;
   overflow: visible;
 }
+
+body:has(#chapter-world.visible) #universe {
+  pointer-events: none !important;
+}
+
+body:has(#chapter-world.visible) #universe canvas {
+  pointer-events: none !important;
+}
