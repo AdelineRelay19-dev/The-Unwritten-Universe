@@ -45,6 +45,9 @@ controls.maxDistance = 35;
 controls.minPolarAngle = 0.3;
 controls.maxPolarAngle = Math.PI / 2;
 
+// Disable universe interaction until the guide is dismissed
+controls.enabled = false;
+
 // =====================================
 // 3. LIGHTING
 // =====================================
@@ -640,6 +643,93 @@ chapterWorld.innerHTML = `
 `;
 
 document.body.appendChild(chapterWorld);
+
+// =====================================
+// BEFORE YOU BEGIN - GUIDED EXPLORATION
+// =====================================
+
+const introScreen = document.createElement("div");
+introScreen.id = "universe-intro-screen";
+
+introScreen.innerHTML = `
+  <div id="universe-intro-card">
+
+    <div class="intro-label">THE UNWRITTEN UNIVERSE</div>
+
+    <h1>Before You Begin</h1>
+
+    <p class="intro-subtitle">
+      Every journey has its own order. Yours begins here.
+    </p>
+
+    <div class="intro-instructions">
+
+      <h3>01. Follow the sequence.</h3>
+      <p>
+        Begin with the smallest planet, Purple, and continue
+        until you reach the biggest, Yellow.
+      </p>
+
+      <h3>02. Don't skip a planet.</h3>
+      <p>
+        Each destination has its own purpose. Some contain
+        stories, while others hold important details.
+      </p>
+
+      <h3>03. Explore each planet.</h3>
+      <p>
+        Tap a planet to enter its world. Read the chapter
+        or information presented before moving on.
+      </p>
+
+      <h3>04. Return to the Universe.</h3>
+      <p>
+        When you're finished, press Return to Universe
+        to continue your journey.
+      </p>
+
+      <h3>05. Take your time.</h3>
+      <p>
+        There's no need to rush. Every detail is part
+        of the experience.
+      </p>
+
+    </div>
+
+    <div class="intro-sequence">
+      PURPLE → PINK → BLUE → YELLOW
+      <p>Smallest to biggest. First to last.</p>
+    </div>
+
+    <button id="begin-universe">
+      LET'S BEGIN ✦
+    </button>
+
+    <p class="intro-footer">Your journey awaits.</p>
+
+  </div>
+`;
+
+document.body.appendChild(introScreen);
+
+// Show the instructions after 2 seconds
+setTimeout(() => {
+  introScreen.classList.add("visible");
+}, 2000);
+
+// Enable universe controls after pressing the button
+document.getElementById("begin-universe").addEventListener("click", () => {
+
+  controls.enabled = true;
+  controls.update();
+
+  introScreen.classList.add("closing");
+
+  setTimeout(() => {
+    introScreen.remove();
+  }, 400);
+
+});
 
 // =====================================
 // SECRET FINAL ACCESS PORTAL
