@@ -750,6 +750,20 @@ finalPortal.hidden = true;
 document.body.appendChild(finalPortal);
 
 // =====================================
+// FINAL PROCEED BUTTON
+// =====================================
+
+const proceedButton = document.createElement("button");
+
+proceedButton.id = "proceed-to-christmas";
+proceedButton.type = "button";
+proceedButton.textContent = "✦ PROCEED ✦";
+
+proceedButton.hidden = true;
+
+document.body.appendChild(proceedButton);
+
+// =====================================
 // FINAL ACCESS SCREEN
 // =====================================
 
@@ -808,6 +822,10 @@ finalAccessScreen.innerHTML = `
     Open your message whenever you're ready.
   </p>
 
+  <button id="continue-to-finale">
+  I've listened · Continue ✦
+</button>
+
 </div>
 
 </div>
@@ -818,6 +836,20 @@ document.body.appendChild(finalAccessScreen);
 finalPortal.addEventListener("click", () => {
   finalPortal.hidden = true;
   finalAccessScreen.classList.add("visible");
+});
+
+// =====================================
+// RETURN TO UNIVERSE AFTER VOICE MESSAGE
+// =====================================
+
+document.getElementById("continue-to-finale").addEventListener("click", () => {
+
+  finalAccessScreen.classList.remove("visible");
+
+  finalPortal.hidden = true;
+
+  proceedButton.hidden = false;
+
 });
 
 // =====================================
