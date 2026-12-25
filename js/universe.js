@@ -137,7 +137,7 @@ scene.add(stars);
 const chapters = [
   {
     title: "The Beginning",
-    description: "Every universe has a beginning. This is where our story starts.",
+    description: "Every universe has a beginning. This is where everything starts.",
     color: "#c69bff",
     distance: 4,
     size: 0.48,
@@ -155,7 +155,7 @@ const chapters = [
   },
   {
     title: "The First Encounter",
-    description: "A random meeting that became a story worth remembering.",
+    description: "A random meeting that became a story I like remembering.",
     color: "#8edbff",
     distance: 8,
     size: 0.58,
@@ -164,7 +164,7 @@ const chapters = [
   },
   {
     title: "Little Memories",
-    description: "The little things that slowly became meaningful.",
+    description: "The little things that slowly became meaningful to me.",
     color: "#ffd58a",
     distance: 10,
     size: 0.72,
@@ -654,7 +654,7 @@ introScreen.id = "universe-intro-screen";
 introScreen.innerHTML = `
   <div id="universe-intro-card">
 
-    <div class="intro-label">THE UNWRITTEN UNIVERSE</div>
+    <div class="intro-label">Dorang Little Universe</div>
 
     <h1>Before You Begin</h1>
 
@@ -705,7 +705,7 @@ introScreen.innerHTML = `
       LET'S BEGIN ✦
     </button>
 
-    <p class="intro-footer">Your journey awaits.</p>
+    <p class="intro-footer">Don't rush, okay?.</p>
 
   </div>
 `;
@@ -782,7 +782,7 @@ christmasFinal.innerHTML = `
   <div class="christmas-content">
 
     <div class="christmas-small-title">
-      THE UNWRITTEN UNIVERSE
+      Dorang Little Universe
     </div>
 
     <div class="christmas-star">✧</div>
@@ -802,7 +802,7 @@ christmasFinal.innerHTML = `
     </p>
 
     <div class="christmas-signature">
-      With warmth, from Gwen ✦
+      With warmth, from GWEN AKA Wenzy ✦
     </div>
 
   </div>
@@ -1198,7 +1198,7 @@ const chapterStories = {
 
       <p>
         Its appearance caught my attention. It looked
-        cute, so I decided to download it.
+        cute, like me. So, I decided to download it.
       </p>
 
       <p>
@@ -1253,7 +1253,7 @@ const chapterStories = {
       </p>
 
       <p>
-        And then, there was you.
+        And then, there was you, 86.
       </p>
 
       <div class="story-divider">✦ ✧ ✦</div>
@@ -1309,7 +1309,7 @@ const chapterStories = {
 
 };
 
-chapterStories["Unexpected Moments"] = `
+chapterStories["Unforgettable Moments"] = `
   <div class="chapter-story">
 
     <p class="story-opening">
@@ -1320,7 +1320,7 @@ chapterStories["Unexpected Moments"] = `
 
     <div class="story-divider">✦ ✦ ✦</div>
 
-    <h2>01. The Day I Almost Cried</h2>
+    <h2>01. The Day I Almost Cried 🙄</h2>
 
     <p>
       There was one time when Christian's older
@@ -1401,12 +1401,12 @@ chapterStories["Unexpected Moments"] = `
     </p>
 
     <p>
-      Naturally, everyone laughed.
+      Naturally, I always laughed.
     </p>
 
     <p>
-      Then came the challenge. They asked me
-      to sing, and somehow, I agreed.
+      Then came the challenge. I sing the
+      Barbey song, and somehow...felt kinda embarrassed.
     </p>
 
     <p>
@@ -1418,7 +1418,7 @@ chapterStories["Unexpected Moments"] = `
     <p>
       There was just one problem.
       My voice wasn't exactly in its best condition.
-      I had been shouting earlier and had a cold,
+      I had been shouting that time and had a cold,
       so my voice sounded rather hoarse.
     </p>
 
@@ -1434,8 +1434,8 @@ chapterStories["Unexpected Moments"] = `
     </p>
 
     <p>
-      He recorded my voice using one of his
-      little cassette recorder devices.
+      He is thinking of recording my voice using 
+      one of his little cassette recorder devices.
       An actual recording. Like I was some
       kind of official radio broadcast.
     </p>
@@ -1450,7 +1450,7 @@ chapterStories["Unexpected Moments"] = `
     <p class="story-ending">
       And somehow, that recording still exists.
       Apparently, some things are harder to erase
-      than expected.
+      than expected. 
     </p>
 
     <div class="story-divider">✦ ✦ ✦</div>
@@ -1551,7 +1551,7 @@ chapterStories["Unexpected Moments"] = `
   </div>
 `;
 
-chapterStories["The First Encounter"] = `
+chapterStories["The First Encounter 😈"] = `
   <div class="chapter-story">
 
     <p class="story-opening">
@@ -1867,6 +1867,7 @@ chapterStories["Little Memories"] = `
       Speaking of TikTok, the streak once
       reached 140 days.
       One hundred and forty days.
+      Now almost 240.
       That's not just consistency anymore.
       That's a contractual obligation.
     </p>
