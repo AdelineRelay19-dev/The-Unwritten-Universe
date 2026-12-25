@@ -1309,7 +1309,7 @@ const chapterStories = {
 
 };
 
-chapterStories["Unforgettable Moments"] = `
+chapterStories["Unexpected Moments"] = `
   <div class="chapter-story">
 
     <p class="story-opening">
@@ -1551,7 +1551,7 @@ chapterStories["Unforgettable Moments"] = `
   </div>
 `;
 
-chapterStories["The First Encounter 😈"] = `
+chapterStories["The First Encounter"] = `
   <div class="chapter-story">
 
     <p class="story-opening">
