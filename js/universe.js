@@ -763,6 +763,62 @@ proceedButton.hidden = true;
 
 document.body.appendChild(proceedButton);
 
+ // =====================================
+ // CHRISTMAS FINAL ANIMATION
+ // =====================================
+
+const christmasFinal = document.createElement("div");
+christmasFinal.id = "christmas-final";
+
+christmasFinal.innerHTML = `
+  <div class="christmas-lights"></div>
+
+  <div class="christmas-snow">
+    ${Array.from({ length: 25 }, () => 
+      '<span class="snowflake">✦</span>'
+    ).join("")}
+  </div>
+
+  <div class="christmas-content">
+
+    <div class="christmas-small-title">
+      THE UNWRITTEN UNIVERSE
+    </div>
+
+    <div class="christmas-star">✧</div>
+
+    <h1>MERRY CHRISTMAS, CHANNY!</h1>
+
+    <p class="christmas-message">
+      Among all the stars in this universe,
+      this little world was made just for you.
+    </p>
+
+    <div class="christmas-divider">✦ ───────── ✦</div>
+
+    <p class="christmas-closing">
+      May this Christmas bring you countless
+      reasons to smile, dream, and keep going.
+    </p>
+
+    <div class="christmas-signature">
+      With warmth, from Gwen ✦
+    </div>
+
+  </div>
+`;
+
+document.body.appendChild(christmasFinal);
+
+// Reveal the Christmas finale when PROCEED is clicked
+proceedButton.addEventListener("click", () => {
+
+  proceedButton.hidden = true;
+
+  christmasFinal.classList.add("show");
+
+});
+
 // =====================================
 // FINAL ACCESS SCREEN
 // =====================================
