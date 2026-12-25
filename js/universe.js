@@ -707,8 +707,8 @@ finalAccessScreen.innerHTML = `
   id="christmas-voice"
   controls
   preload="auto"
+  
   src="https://raw.githubusercontent.com/AdelineRelay19-dev/The-Unwritten-Universe/main/Audio/Voice%20001.m4a">
-  Your browser does not support audio playback.
 </audio>
 
   <p id="voice-status">Press play when you're ready.</p>
