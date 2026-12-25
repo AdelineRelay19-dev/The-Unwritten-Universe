@@ -2901,4 +2901,172 @@ body:has(#chapter-world.visible) #universe canvas {
     box-shadow: 0 0 40px rgba(210,175,255,0.9);
   }
 }
-   
+
+/* =====================================
+   CHRISTMAS FINAL ANIMATION
+===================================== */
+
+#christmas-final {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(125, 65, 155, 0.45),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #080716,
+      #21102f,
+      #090819
+    );
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 1.5s ease,
+              visibility 1.5s ease;
+}
+
+#christmas-final.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.christmas-content {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  max-width: 430px;
+
+  text-align: center;
+  color: white;
+
+  animation: christmasReveal 2s ease both;
+}
+
+.christmas-small-title {
+  color: #d7baff;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.christmas-star {
+  margin: 28px 0;
+  color: #ffe8ad;
+  font-size: 65px;
+
+  animation: christmasGlow 2s ease-in-out infinite;
+}
+
+.christmas-content h1 {
+  color: #ffe6b5;
+  font-size: clamp(29px, 8vw, 43px);
+  line-height: 1.25;
+  text-shadow: 0 0 25px rgba(255, 210, 150, 0.5);
+}
+
+.christmas-message {
+  color: #e5d5f5;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+
+.christmas-divider {
+  color: #e8c58e;
+  margin: 28px 0;
+  letter-spacing: 5px;
+}
+
+.christmas-closing {
+  color: #d8c9e8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.christmas-signature {
+  margin-top: 35px;
+  color: #e8c58e;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  left: calc(var(--snow-position, 50) * 1%);
+  color: #fff1d6;
+  font-size: 15px;
+  opacity: 0.8;
+
+  animation: snowFall var(--snow-duration, 8s) linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 5%; --snow-duration: 7s; }
+.snowflake:nth-child(2) { left: 12%; --snow-duration: 10s; animation-delay: 2s; }
+.snowflake:nth-child(3) { left: 20%; --snow-duration: 8s; animation-delay: 1s; }
+.snowflake:nth-child(4) { left: 28%; --snow-duration: 11s; animation-delay: 3s; }
+.snowflake:nth-child(5) { left: 35%; --snow-duration: 7s; animation-delay: 4s; }
+.snowflake:nth-child(6) { left: 43%; --snow-duration: 9s; animation-delay: 1s; }
+.snowflake:nth-child(7) { left: 50%; --snow-duration: 12s; animation-delay: 2s; }
+.snowflake:nth-child(8) { left: 57%; --snow-duration: 8s; animation-delay: 3s; }
+.snowflake:nth-child(9) { left: 64%; --snow-duration: 10s; animation-delay: 1s; }
+.snowflake:nth-child(10) { left: 72%; --snow-duration: 7s; animation-delay: 4s; }
+.snowflake:nth-child(11) { left: 80%; --snow-duration: 11s; animation-delay: 2s; }
+.snowflake:nth-child(12) { left: 88%; --snow-duration: 9s; animation-delay: 3s; }
+.snowflake:nth-child(13) { left: 95%; --snow-duration: 8s; animation-delay: 1s; }
+.snowflake:nth-child(n+14) { animation-delay: 5s; }
+
+@keyframes snowFall {
+  from {
+    transform: translateY(-30px) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes christmasGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+    text-shadow: 0 0 15px #ffe8ad;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    text-shadow: 0 0 40px #ffe8ad;
+  }
+}
+
+@keyframes christmasReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
