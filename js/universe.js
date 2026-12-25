@@ -703,8 +703,11 @@ finalAccessScreen.innerHTML = `
     Take your time. This message is meant for you.
   </p>
 
-  <audio id="christmas-voice" controls preload="metadata">
-  <source src="./Audio/Voice%20001.m4a" type="audio/mp4">
+  <audio
+  id="christmas-voice"
+  controls
+  preload="auto"
+  src="https://raw.githubusercontent.com/AdelineRelay19-dev/The-Unwritten-Universe/main/Audio/Voice%20001.m4a">
   Your browser does not support audio playback.
 </audio>
 
