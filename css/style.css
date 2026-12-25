@@ -2673,3 +2673,28 @@ body:has(#chapter-world.visible) #universe canvas {
   color: #d8c4f5;
   font-size: 13px;
 }
+
+/* VOICE MESSAGE BUTTON */
+.voice-button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 22px auto;
+
+  box-sizing: border-box;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #a66cff,
+    #7041a8
+  );
+
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+
+  box-shadow: 0 0 25px rgba(166,108,255,0.4);
+}
