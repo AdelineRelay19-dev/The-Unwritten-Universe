@@ -691,7 +691,8 @@ finalAccessScreen.innerHTML = `
       <button class="key-button" data-action="delete">⌫</button>
     </div>
 
-    <p id="access-feedback"></p>
+    
+<p id="access-feedback"></p>
 
 <div id="voice-message" hidden>
 
@@ -703,19 +704,23 @@ finalAccessScreen.innerHTML = `
     Take your time. This message is meant for you.
   </p>
 
-  <audio
-  id="christmas-voice"
-  controls
-  preload="auto"
-  
-  src="https://raw.githubusercontent.com/AdelineRelay19-dev/The-Unwritten-Universe/main/Audio/Voice%20001.m4a">
-</audio>
+  <a
+    id="voice-link"
+    href="https://github.com/AdelineRelay19-dev/The-Unwritten-Universe/raw/04d94c1108298aa3fbf3d133bc7702a74cbd6855/audio/Voice%20001.m4a"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="voice-button"
+  >
+    ✦ Listen to the Voice Message
+  </a>
 
-  <p id="voice-status">Press play when you're ready.</p>
+  <p id="voice-status">
+    Open your message whenever you're ready.
+  </p>
 
 </div>
 
-  </div>
+</div>
 `;
 
 document.body.appendChild(finalAccessScreen);
