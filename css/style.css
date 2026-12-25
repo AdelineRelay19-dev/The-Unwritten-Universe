@@ -2851,3 +2851,54 @@ body:has(#chapter-world.visible) #universe canvas {
   font-size: 11px;
   margin-bottom: 0;
 }
+
+/* =====================================
+   FINAL PROCEED BUTTON
+===================================== */
+
+#proceed-to-christmas {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  padding: 17px 42px;
+
+  border: 1px solid rgba(220, 180, 255, 0.8);
+  border-radius: 35px;
+
+  background: linear-gradient(
+    135deg,
+    #a66cff,
+    #7041a8
+  );
+
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  box-shadow:
+    0 0 20px rgba(166, 108, 255, 0.6),
+    0 0 45px rgba(166, 108, 255, 0.3);
+
+  z-index: 10001;
+  cursor: pointer;
+
+  animation: proceedPulse 2s ease-in-out infinite;
+}
+
+#proceed-to-christmas[hidden] {
+  display: none;
+}
+
+@keyframes proceedPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(166,108,255,0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(210,175,255,0.9);
+  }
+}
+   
